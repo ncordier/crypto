@@ -1,0 +1,187 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+      "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=iso-8859-1">
+<title>Les systèmes à clé privée</title>
+<meta name="author" content="wakaziva">
+<meta name="keywords" content="cryptographie wakaziva terminale tpe moderne mathématiques diffie hellman rsa publique privée clé chiffrement cryptage décryptage déchiffrement sécurité pgp">
+</head>
+
+<body bgcolor="white" text="black" link="blue" vlink="purple" alink="red" background="0.jpg">
+<p>&nbsp;</p>
+<table border="0" width="100%">
+    <tr>
+        <td width="1220">
+            <table border="0" width="100%">
+                <tr>
+                    <td width="1214" align="center">
+                        <p><a href="2.htm"><img src="left.gif" align="left" width="40" height="40" border="0"></a><a href="4.htm"><img src="right.gif" align="right" width="40" height="40" border="0"></a>&nbsp;</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td width="1214" align="center"><SPAN 
+style="font-size:16pt; color:rgb(153,51,102);"><b><u>Les systèmes à clé privée</u>&nbsp;:</b></SPAN>
+                        <p align="left">&nbsp;</p>
+                        <p align="left">&nbsp;&nbsp;&nbsp;On peut comparer un algorithme à clé secrète 
+à un coffre fort. La clé est la combinaison du coffre. Ceux qui la possèdent 
+peuvent ouvrir le coffre, déposer ou prendre un message et refermer.</p>
+ 
+<P align="left">Dans la plupart des cas la clé de chiffrement 
+et la clé de déchiffrement sont identiques. On parle de clés symétriques.</P>
+                        <p align="left">L'émetteur et le destinataire doivent se mettre 
+d'accord sur une clé à utiliser.
+                        <p align="left">&nbsp;</p>
+                        <p><img src="images/Clespubliques/syssym.gif" width="500" height="80" border="0"></p>
+                        <p><img src="images/Clespubliques/cryptage_symetrique.gif" width="632" height="200" border="0"></p>
+                        <p><SPAN style="font-size:12pt;">&nbsp;</SPAN></p>
+                        <p align="left">Cette technique pose 2 problèmes: 
+                        <p align="left">- comment transmettre ces clés 
+confidentiellement. </p>
+                        <p align="left">- dans un réseau 
+avec N participants souhaitant communiquer secrètement, il faut gérer 
+(N*(N-1))/2 clés. Par exemple, pour 10 participants il faut 45 clés.</p>
+ 
+                        <p><SPAN style="font-size:12pt;">&nbsp;</SPAN></p>
+                        <p><b><font color="#993366">Le masque jetable 
+                        :</font></b></p>
+<P align=justify>&nbsp;&nbsp;&nbsp;Le masque jetable est le seul algorithme de cryptage connu 
+comme étant indécryptable. C'est en fait un chiffre de 
+Vigenère avec comme caractéristique que la clef de chiffrement a la même 
+longueur que le message clair. Le système du masque jetable fut inventé par 
+<B>Gilbert Vernam</B> en 1917, puis perfectionné par le major <B>Joseph O. 
+Mauborgne</B> en 1918, qui inventa le concept de clef aléatoire. 
+<P>
+<CENTER>
+<P>
+<TABLE cellSpacing=2 cellPadding=1 border=0>
+<TBODY>
+<TR>
+<TD>
+<TABLE cellSpacing=2 cellPadding=1 border=1>
+<TBODY>
+<TR align=middle bgColor=#08ff7c>
+<TD align=left>Clair</TD>
+<TD width=22>M</TD>
+<TD width=22>A</TD>
+<TD width=22>S</TD>
+<TD width=22>Q</TD>
+<TD width=22>U</TD>
+<TD width=22>E</TD>
+<TD width=22>J</TD>
+<TD width=22>E</TD>
+<TD width=22>T</TD>
+<TD width=22>A</TD>
+<TD width=22>B</TD>
+<TD width=22>L</TD>
+<TD width=22>E</TD></TR>
+<TR align=middle bgColor=#ffccff>
+<TD align=left>Clef</TD>
+<TD>X</TD>
+<TD>C</TD>
+<TD>A</TD>
+<TD>A</TD>
+<TD>T</TD>
+<TD>E</TD>
+<TD>L</TD>
+<TD>P</TD>
+<TD>R</TD>
+<TD>V</TD>
+<TD>G</TD>
+<TD>Z</TD>
+<TD>C</TD></TR>
+<TR align=middle bgColor=#ffcccc>
+<TD align=left>Décalage</TD>
+<TD>23</TD>
+<TD>2</TD>
+<TD>0</TD>
+<TD>0</TD>
+<TD>19</TD>
+<TD>4</TD>
+<TD>11</TD>
+<TD>15</TD>
+<TD>17</TD>
+<TD>21</TD>
+<TD>6</TD>
+<TD>25</TD>
+<TD>2</TD></TR>
+<TR align=middle bgColor=#ffff99>
+<TD align=left>Chiffré</TD>
+<TD>J</TD>
+<TD>C</TD>
+<TD>S</TD>
+<TD>Q</TD>
+<TD>N</TD>
+<TD>I</TD>
+<TD>U</TD>
+<TD>T</TD>
+<TD>K</TD>
+<TD>V</TD>
+<TD>H</TD>
+<TD>K</TD>
+<TD>G</TD></TR></TBODY></TABLE></TD>
+</TR></TBODY></TABLE></CENTER>
+<H3><span style="font-size:10pt;">&nbsp;</span></H3>
+                        <p align="left">Pour chiffrer un texte de manière sûre avec le 
+<a href="2.htm">chiffre de 
+Vigenère</a>, vous devez: 
+                        <p align="left">- choisir une clef aussi longue que le texte à chiffrer,
+                        </p>
+                        <p align="left">- utiliser une clef formée d'une suite de caractères aléatoires,</p>
+                        <p align="left">- protéger votre clef,</p>
+                        <p align="left">- ne jamais réutiliser une clef,</p>
+                        <p align="left">- écrire des textes clairs ne contenant que les lettres (sans ponctuation et 
+sans espaces). </p>
+<P align=justify>&nbsp;&nbsp;&nbsp;Le problème de ce système est de communiquer les clefs de 
+chiffrage ou de trouver un algorithme de génération de clef commun aux deux 
+partenaires. C'est le problème de tous les systèmes à clés privées, aussi appelés&nbsp;symétriques.</P>
+                        <p align="left">Le système du masque jetable, avec les 
+                        précautions indiquées ci-dessus, est absolument inviolable 
+                        si l'on ne connaît pas la clef. </p>
+                        <p align="left">Il est 
+couramment utilisé de nos jours par les gouvernements. En effet, ceux-ci peuvent 
+communiquer les clefs à leurs ambassades de manière sûre via la valise 
+diplomatique.</p>
+                        <p align="left">&nbsp;</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td width="1214">
+                        <table border="0" width="100%">
+                            <tr>
+                                <td width="402" align="center">                        <p><a href="2.htm"><img src="left.gif" align="left" width="40" height="40" border="0"></a>&nbsp;</p>
+</td>
+                                <td width="402" align="center">
+                                    <p><a href="sommaire.htm">Retour à l'index</a></p>
+</td>
+                                <td width="402" align="center">                        <p><a href="4.htm"><img src="right.gif" align="right" width="40" height="40" border="0"></a>&nbsp;</p>
+</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+<div id="xiti-logo">
+<a href="../" title="Annuaire">
+<script type="text/javascript">
+<!--
+Xt_param = 's=139727&p=';
+try {Xt_r = top.document.referrer;}
+catch(e) {Xt_r = document.referrer; }
+Xt_h = new Date();
+Xt_i = '<img width="80" height="15" border="0" ';
+Xt_i += 'src="http://logv24.xiti.com/vcg.xiti?'+Xt_param;
+Xt_i += '&hl='+Xt_h.getHours()+'x'+Xt_h.getMinutes()+'x'+Xt_h.getSeconds();
+if(parseFloat(navigator.appVersion)>=4)
+{Xt_s=screen;Xt_i+='&r='+Xt_s.width+'x'+Xt_s.height+'x'+Xt_s.pixelDepth+'x'+Xt_s.colorDepth;}
+document.write(Xt_i+'&ref='+Xt_r.replace(/[<>"]/g, '').replace(/&/g, '$')+'">');
+//-->
+</script></a></div>
+
+</body>
+
+</html>

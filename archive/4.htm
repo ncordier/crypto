@@ -1,0 +1,397 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+      "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=iso-8859-1">
+  <title>Les systèmes à clé publique (analyse à travers un exemple : le RSA)</title>
+<meta name="author" content="wakaziva">
+<meta name="keywords" content="cryptographie wakaziva terminale tpe moderne mathématiques diffie hellman rsa publique privée clé chiffrement cryptage décryptage déchiffrement sécurité pgp">
+</head>
+
+<body bgcolor="white" text="black" link="blue" vlink="purple" alink="red" background="0.jpg">
+<p>&nbsp;</p>
+<table border="0" width="100%">
+    <tr>
+        <td width="1220">
+            <table border="0" width="100%">
+                <tr>
+                    <td width="1214" align="center">
+                        <p><a href="3.htm"><img src="left.gif" align="left" width="40" height="40" border="0"></a><a href="5.htm"><img src="right.gif" align="right" width="40" height="40" border="0"></a>&nbsp;</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td width="1214" align="center"><SPAN 
+style="font-size:16pt; color:rgb(153,51,102);"><b><u>Les systèmes à clé publique</u>&nbsp;:</b></SPAN>
+                        <p>&nbsp;</p>
+                        
+                        <p><span style="font-size:8pt;">«Ars ipsi secreta magistro» 
+                        </span><MENU><B><span style="font-size:8pt;">Jean Robert du Carlet</span></B><span style="font-size:8pt;">, 1644</span>
+                            <p><span style="font-size:8pt;">Un cryptage n'est 
+                            bon que s'il ne repose sur aucun secret.</span></p>
+                            <p><span style="font-size:8pt;">L'inventeur du cryptage 
+                            lui-même ne doit pas être en mesure de décrypter 
+                            un message codé avec sa technique,&nbsp;qui ne lui 
+                            serait pas adressé.</span></p>
+                            <p>&nbsp;</p>
+</MENU>
+                        <p align="left">&nbsp;&nbsp;&nbsp;Les cryptages reposaient d'abord sur des clés 
+                            symétriques, mais un&nbsp;problème et un risque&nbsp;se 
+                            sont&nbsp;posés lorsqu'il a fallu&nbsp;transmettre 
+                            la clé au destinataire, puisque sa communication 
+                            ne pouvait se faire que de façon claire.</p>
+                        <p align="left">C'est l'inconvénient que ne présentent pas les clés 
+                        publiques :</p>
+                        <p align="left">Une clé sert à crypter, une autre à décrypter, et 
+                        il n'y a pas de communication de clés secrètes entre les interlocuteurs.</p>
+                        <p>&nbsp;</p>
+                        <p><img src="images/Clespubliques/sysasym.gif" width="500" height="80" border="0">&nbsp;</p>
+                        <p><img src="images/Clespubliques/1.gif" align="top" width="339" height="192" border="0">&nbsp;&nbsp;&nbsp;<img src="images/Clespubliques/2.gif" align="top" width="339" height="192" border="0"></p>
+                        <p><img src="images/Clespubliques/3.gif" align="top" width="339" height="192" border="0">&nbsp;&nbsp;&nbsp;<img src="images/Clespubliques/4.gif" align="top" width="339" height="192" border="0"></p>
+                        <p><img src="images/Clespubliques/5.gif" align="top" width="339" height="192" border="0"></p>
+                        <p><b><font color="#993366">Le premier système à clé 
+                        publique : l'algorithme Diffie-Hellman :</font></b></p>
+                        <p align="left">&nbsp;&nbsp;&nbsp;Le premier système 
+                        à clé publique est celui de Diffie-Hellman, inventé 
+                        en 1975.</p>
+                        <p align="left">C'était la première 
+                        méthode pratique pour établir une clé secrète entre 
+                        deux individus sans crainte, dans un lieu de discussion 
+                        non sécurisé.</p>
+                        <p align="left">Sa sécurité repose sur la 
+      difficulté de calculer des logarithmes discrets par rapport à la facilité 
+      de calculer les exponentielles. </p>
+
+      <DIV class=article>
+      <H2 xmlns:xspdoc="http://apache.org/cocoon/XSPDoc/v1" 
+      xmlns:request="http://www.apache.org/1999/XSP/Request" 
+      xmlns:esql="http://apache.org/cocoon/SQL/v2"><span style="font-size:10pt;">Principe de l'algorithme 
+                            :</span></H2>
+      <P xmlns:xspdoc="http://apache.org/cocoon/XSPDoc/v1" 
+      xmlns:request="http://www.apache.org/1999/XSP/Request" 
+      xmlns:esql="http://apache.org/cocoon/SQL/v2" align="left">Soient 2 personnes <B>A</B> 
+      et <B>B</B> désirant communiquer sans utiliser une clef secrète.</P>
+      <P xmlns:xspdoc="http://apache.org/cocoon/XSPDoc/v1" 
+      xmlns:request="http://www.apache.org/1999/XSP/Request" 
+      xmlns:esql="http://apache.org/cocoon/SQL/v2" align="left">Ils se mettent d'accord sur 
+      un canal qui n'est pas forcément sécurisé, sur deux grands entiers 
+      premiers entre eux, <i>n</i> et <i>g</i>, tels que <i>n &gt; g &gt; 1</i>. 
+</P>
+      <P xmlns:xspdoc="http://apache.org/cocoon/XSPDoc/v1" 
+      xmlns:request="http://www.apache.org/1999/XSP/Request" 
+      xmlns:esql="http://apache.org/cocoon/SQL/v2" align="left">Pour que l'échange de clefs 
+      soit sécurisé, il faut que <i>n</i> ait une taille de l'ordre de 512 ou 
+      1024 bits.</P>
+      <P xmlns:xspdoc="http://apache.org/cocoon/XSPDoc/v1" 
+      xmlns:request="http://www.apache.org/1999/XSP/Request" 
+      xmlns:esql="http://apache.org/cocoon/SQL/v2"><B>A</B> choisit un grand 
+      nombre entier aléatoire <i>x</i>.</P>
+      <P xmlns:xspdoc="http://apache.org/cocoon/XSPDoc/v1" 
+      xmlns:request="http://www.apache.org/1999/XSP/Request" 
+      xmlns:esql="http://apache.org/cocoon/SQL/v2"><B>A</B> calcule 
+      <i>X=g<SUP>x</SUP> mod n</i> et l'envoie à <B>B</B>.</P>
+      <P xmlns:xspdoc="http://apache.org/cocoon/XSPDoc/v1" 
+      xmlns:request="http://www.apache.org/1999/XSP/Request" 
+      xmlns:esql="http://apache.org/cocoon/SQL/v2"><B>B</B> choisit un grand 
+      nombre entier aléatoire <i>y</i>.</P>
+      <P xmlns:xspdoc="http://apache.org/cocoon/XSPDoc/v1" 
+      xmlns:request="http://www.apache.org/1999/XSP/Request" 
+      xmlns:esql="http://apache.org/cocoon/SQL/v2"><B>B</B> calcule 
+      <i>Y=g<SUP>y</SUP> mod n</i> et l'envoie à <B>A</B>.</P>
+      <P xmlns:xspdoc="http://apache.org/cocoon/XSPDoc/v1" 
+      xmlns:request="http://www.apache.org/1999/XSP/Request" 
+      xmlns:esql="http://apache.org/cocoon/SQL/v2"><u>Ensuite, chacun de leur 
+      coté</u> :</P>
+      <UL xmlns:xspdoc="http://apache.org/cocoon/XSPDoc/v1" 
+      xmlns:request="http://www.apache.org/1999/XSP/Request" 
+      xmlns:esql="http://apache.org/cocoon/SQL/v2">
+        <LI><B>A</B> calcule <i>k=Y<SUP>x</SUP> mod n</i> 
+        <P></P>
+        <LI><B>B</B> calcule <i>k'=X<SUP>y</SUP> mod n</i>
+        <P></P></UL>
+      <P xmlns:xspdoc="http://apache.org/cocoon/XSPDoc/v1" 
+      xmlns:request="http://www.apache.org/1999/XSP/Request" 
+      xmlns:esql="http://apache.org/cocoon/SQL/v2" align="left">On constate alors que <i>k = 
+      k' = g<SUP>xy</SUP> mod n</i> et donc que <B>A</B> et <B>B</B> sont 
+      parvenus à établir une clef secrète commune qui sera ensuite utilisée par 
+      un algorithme symétrique (comme le DES part exemple).</P>
+      <P xmlns:xspdoc="http://apache.org/cocoon/XSPDoc/v1" 
+      xmlns:request="http://www.apache.org/1999/XSP/Request" 
+      xmlns:esql="http://apache.org/cocoon/SQL/v2" align="left">La clef publique correspond 
+      aux valeurs <i>X</i> et <i>Y</i> échangées par les deux protagonistes.</P>
+      <P xmlns:xspdoc="http://apache.org/cocoon/XSPDoc/v1" 
+      xmlns:request="http://www.apache.org/1999/XSP/Request" 
+      xmlns:esql="http://apache.org/cocoon/SQL/v2" align="left">La clef privée correspond aux 
+      valeurs <i>x</i> et <i>y</i> conservées par les deux protagonistes.</P>
+</DIV>
+                        <p>&nbsp;</p>
+                        <p>&nbsp;</p>
+                        <p><SPAN 
+style="font-size:16pt; color:rgb(153,51,102);"><b><u>Analyse à travers un exemple</u>&nbsp;: 
+                        le RSA</b></SPAN></p>
+
+                        <p><SPAN style="font-size:12pt;"><font face="Baskerville Old Face">&nbsp;<img src="images/RSA/RSA inventeurs.jpg" width="390" height="193" border="0"></font></SPAN></p>
+                        <p align="left">Le 
+                        RSA, nom venant des initiales de ses trois inventeurs, 
+                        repose sur un principe très simple dont 
+                        la sécurité n'a&nbsp;jamais été démontré, c'est une 
+                        simple constatation algorithmique: il 
+est beaucoup plus aisé de calculer un produit de nombres que de calculer la 
+décomposition en facteurs premiers. Cette assertion prend toute sa force 
+lorsqu'on parle de grands nombres comportant plusieurs centaines de chiffres...</p>
+                        <p><img src="images/RSA/facto.gif" width="420" height="145" border="0">&nbsp;</p>
+                        <p align="left">Voilà 
+                        la technique rapidement expliquée, d'après une traduction 
+                        de l'anglais d'un des membres du groupe :</p>
+                        <p><img src="images/RSA/rsa.gif" width="100" height="101" border="0"></p>
+                        <p>Comment fonctionne le RSA ?</p>
+                        <p>=============</p>
+                        <p align="left">Nous commençons par choisir deux grands nombres premiers 
+                        p et q.</p>
+                        <p align="left">Calculons n = p*q.</p>
+                        <p align="left">Nous cherchons ensuite e, un nombre entier aléatoire 
+                        qui est premier avec (p-1)*(q-1).</p>
+                        <p align="left">Le couple (n, e) consitue  la clé publique.</p>
+                        <p align="left">En utilisant l'algorithme d'Euclide, on calcule d, tel que e*d = 1 (mod (p-1)*(q-1)). </p>
+                        <p align="left">Le couple (n, d) consitue  la clé privée.</p>
+                        <p align="left">Aussi bien le texte décrypté m que le texte crypté 
+                        c doivent être des entiers positifs.</p>
+                        <p align="left">Puis, avant de crypter le message m, nous nous assurons 
+                        que 0 &lt;= m &lt; n.</p>
+                        <p align="left">Si m est plus grand que le modulo n, le résultat 
+                        c ne sera pas lié à m de façon unique.</p>
+                        <p align="left">Nous savons grâce au théorème d'Euler que pour tous 
+                        les entiers m, m^(e*d) = m (mod n).</p>
+                        <p align="left">Ainsi, avec 0 &lt;= m &lt; n, m^(e*d) (mod n) = m.</p>
+                        <p align="left">Pour crypter le message m, nous réalisons l'algorithme 
+                        suivant : </p>
+                        <p align="left">Ek(m) = m^e (mod n) = c</p>
+                        <p align="left">avec Ek( ) pour l'algorithme de cryptage.</p>
+                        <p align="left">Pour décrypter c avec la clé privée d, nous réalisons 
+                        l'algorithme suivant :</p>
+                        <p align="left">Dk(c) = c^d (mod n) = m^(e*d) (mod n) = m^1 (mod 
+                        n) = m </p>
+                        <p align="left">avec Dk( ) pour l'algorithme de décryptage. </p>
+                        <p align="left">La paire (e, n) constitue la clé publique du cryptosystème 
+                        RSA. </p>
+                        <p align="left">Tout le monde peut utiliser cette paire (e, n) pour 
+                        crypter un message.</p>
+                        <p align="left">Par exemple, Alice peut diffuser sa clé publique(e, 
+                        n) sur Internet.</p>
+                        <p align="left">Quand Bob voudra envoyer un message secret à Alice, 
+                        il cherche la clé publique d'Alice (e, n) sur Internet 
+                        et crypte son message avec la clé publique d'Alice : 
+                        c = m*e (mod n). </p>
+                        <p align="left">p, q et d constituent la clé privée d'Alice. Seule 
+                        Alice connait p, q, et d.</p>
+                        <p align="left">Un tiers, Carole, ne peut pas comprendre ce que Bob 
+                        a écrit à Alice car Carole n'a pas la clé privée. Quand 
+                        Alice reçoit le message de Bob, elle le décrypte en 
+                        utilisant sa clé privée d, n en effectuant cd (mod n) 
+                        = m. </p>
+                        <p align="left">Si l'on ne connait pas d, on ne peut pas décrypter 
+                        le message crypté c et connaitre le message m.</p>
+                        <p align="left">Pour connaitre d, on doit connaitre (p-1)*(q-1) pour 
+                        trouver d à partir de l'équation :</p>
+                        <p align="left">e*d = 1 (mod (p-1)*(q-1)).</p>
+                        <p align="left">Or, pour avoir (p-1)*(q-1), on doit en premier lieu 
+                        être capable de factoriser le grand nombre n en p et 
+                        q, tous deux premiers.</p>
+                        <p align="left">A partir du moment où tous les nombres sont de très 
+                        grands nombres (100 chiffres au moins),</p>
+                        <p align="left">nous pouvons dire qu'il est impossible en pratique 
+                        qu'un tiers obtienne d, et puisse donc décrypter le message 
+                        crypté.</p>
+                        <p><img src="images/RSA/commentchoisirsescles.jpg" align="top" width="496" height="300" border="0"> 
+                        &nbsp;&nbsp;<img src="images/RSA/recapitulationrsa.jpg" width="445" height="326" border="0" align="top"></p>
+                        <p><u>Exemple</u> :</p>
+                        <p>&nbsp;</p>
+                        <p>Les variables étant données, p = 29, q = 31, e = 
+                        13, m = 123;</p>
+                        <p>&nbsp;</p>
+                        <p>==&gt;Nous calculons : n = p * q = 899</p>
+                        <p>(p-1)*(q-1) = 840</p>
+                        <p>d = 517 car e*d = 13*517 = 8*(p-1)*(q-1) + 1</p>
+                        <p>Pour crypter, </p>
+                        <p>c = 123^13 (mod 899) = 402</p>
+                        <p>Et pour décrypter, </p>
+                        <p>m = 402^517 (mod 899) = 123</p>
+                        <p>&nbsp;</p>
+<H2><SPAN style="font-size:12pt;">Sécurité :</SPAN></H2>
+                        <p>&nbsp;</p>
+                        <p align="left">&nbsp;&nbsp;&nbsp;Le cryptage RSA se 
+                        fait bien évidemment par bloc de caractère dans le cas 
+                        d'un message, empêchant ainsi toute attaque par étude 
+                        de la fréquence d'apparition des lettres.</p>
+                        <p align="left">Le RSA effectue&nbsp;aussi une authentification 
+                        de l'expéditeur, ce que ne permet pas la cryptographie 
+                        à clé privée :</p>
+                        <p align="left">En encodant un message annexe avec sa 
+                        clé secrète, on l'authentifie.</p>
+                        <p align="left">Le destinataire l'encode avec la clé 
+                        publique de l'expéditeur pour pouvoir lire la signature 
+                        correctement.</p>
+                        <p align="left">En effet, le RSA fonctionne que l'on 
+                        encode avec e&nbsp;et décode avec d, ou inversement 
+                        :</p>
+                        <p align="center">M^ed = M [n]</p>
+                        <p align="left">Une fois l'entier e ou d choisi pour 
+                        constituer la clé publique, il faut s'y tenir pour des 
+                        raisons de sécurité évidentes.</p>
+                        <p align="left">&nbsp;</p>
+                        <p><img src="images/RSA/schema.gif" width="400" height="600" border="0"></p>
+                        <p>&nbsp;</p>
+                        <p><B>L'exponentiation rapide</B></p>
+                        <p align="left"><B>&nbsp;</B></p>
+                        <p align="left">Nous avons réalisé deux programmes sur 
+                        Ti-83 Plus, permettant de trouver une forme simplifiée 
+                        de A^B [N].</p>
+                        <p align="left">Si même notre calculatrice (6Mhz)&nbsp;de 
+                        lycée&nbsp;est capable de réaliser ce calcul pour un 
+                        nombre A à 6 chiffres en 3 secondes, vous pouvez vous 
+                        douter que le codage et le décodage d'un court message 
+                        (quelques caractères) peut-être relativement rapide 
+                        grâce aux ordinateurs les plus récents (plus de 3 Ghz 
+                        pour le grand public). En outre, le cryptage RSA sur un ordinateur se faisant uniquement pour la clé
+privée générée aléatoirement, il n'est pas vraiment comparable à celui
+qu'aurait réalisé la calculatrice en cryptant tout en RSA.
+Nous n'avons donc pas juger important d'évaluer le temps de calcul nécessaire 
+                        au cryptage d'un petit document (2 Ko par exemple) : 
+                        un ordinateur grand-public&nbsp;actuel&nbsp;a une puissance 
+                        suffisante pour que ce temps reste&nbsp;de l'ordre de 
+                        la&nbsp;dizaine de secondes au maximum pour un petit 
+                        document et pour un cryptage RSA 4096 bits.</p>
+                        <p align="left">&nbsp;</p>
+                        <p align="left">Voici une méthode extraite de Pour la 
+                        Science&nbsp;de Janvier 2000, revue et corrigée par 
+                        nos soins, car elle présentait quelques oublis dans 
+                        leur magazine :</p>
+                        <p align="center"><img src="algorithmes/algo1.jpg" width="477" height="346" border="0"></p>
+                        <p align="left">Le programme est accessible aux possesseurs 
+                        de Ti-83 : <a href="algorithmes/TPE.8XP">algo</a> (le 
+                        plus rapide).</p>
+                        <p align="center">&nbsp;</p>
+                        <p align="left">Et voici une méthode, dont l'idée de 
+                        fonctionnement en base 2 nous a été donnée&nbsp;par 
+                        M. Meunier :</p>
+                        <p align="center"><img src="algorithmes/algo2.jpg" width="477" height="338" border="0"></p>
+                        <p align="left">Le programme est accessible aux possesseurs 
+                        de Ti-83 : <a href="algorithmes/RSA.8XP">algo</a> (le 
+                        premier que nous ayons fait).</p>
+                        <p align="left">Pour transférer les programmes sur calculatrice 
+                        Ti, il faut utiliser un logiciel comme celui disponible 
+                        à cette adresse&nbsp;:</p>
+                        <p align="center"><a href="http://education.ti.com/educationportal/appsdelivery/download/save_download.jsp?cid=us&countryid=TW&isocode=EN&contentpaneid=7&applicationid=161&softwareid=170&inputpage=I">Windows</a> 
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="http://education.ti.com/educationportal/appsdelivery/download/save_download.jsp?cid=us&countryid=TW&isocode=EN&contentpaneid=7&applicationid=297&softwareid=941&inputpage=I">Macintosh</a></p>
+                        <p align="left"><u>NB</u> : L'idée d'un programme de cryptage/décryptage 
+                        RSA sur Ti-83 a cependant été abandonnée :</p>
+                        <p align="left">En effet, la calculatrice ne peut retenir 
+                        en mémoire que des nombres composés de 13 chiffres au 
+                        maximum (10^12).</p>
+                        <p align="left">C'est insuffisant pour un cryptage RSA. 
+                        L'élévation au carré nous aurait obligés à utiliser 
+                        des blocs de 3 caractères, chaque caractère étant représenté 
+                        par 2 chiffres, et ne voulant pas dépasser 13 chiffres, 
+                        nous nous serions limiter à des blocs de 6 chiffres.</p>
+                        <p align="left"><u>Remarque</u> : Les deux programmes reposent sur le 
+                        même principe (calculer le reste en réduisant l'exposant 
+                        petit à petit), seul&nbsp;le mode d'action diffère légèrement
+: l'un convertit l'exposant en base 2 pour calculer
+facilement les élévations à la puissance modulo n, alors que l'autre
+réduit l'exposant en le divisant par 2 s'il est pair, ou en lui
+soustrayant 1 avant de le diviser par 2 s'il est impair. Ceci permet de
+réduire rapidement l'exposant en scindant le résultat en deux nombres
+que l'on multipliera à la fin.
+La différence de vitesse notée lors de nos tests peut être expliquée par le 
+                        fait que l'algorithme le plus rapide ne convertit pas 
+                        l'exposant en base 2, ceci permet certainement un gain 
+                        de temps quasiment négligeable à l'échelle de nos calculs, 
+                        mais qui peut représenter un gain certain à l'échelle 
+                        de calculs utilisant de très grands nombres (plus de 
+                        100 chiffres).</p>
+                        <p align="left">&nbsp;</p>
+                        <p align="center"><B>Les défauts du RSA</B></p>
+                        <p align="left">&nbsp;</p>
+                        <p align="left">Le RSA présente quelques défauts.</p>
+                        <p align="left">Premièrement, sa sécurité n'a jamais 
+                        été démontrée mathématiquement.</p>
+                        <p align="left">L'idée que le noyau mathématique du 
+                        RSA est inviolable est une conclusion expérimentale 
+                        tirée de l'échec des tentatives connues de décryptage 
+                        sans la clef secrète depuis sa création en 1977.</p>
+                        <p align="left">Mais il est possible que l'on puisse 
+                        casser le RSA à l'aide d'algorithmes spécifiques de 
+                        factorisation, <a href="6.htm">voire d'ordinateurs quantiques</a>, 
+                        et il n'est même pas sûr que casser le RSA revienne 
+                        à factoriser n = pq, peut-être est-il possible de déchiffrer 
+                        un message, c'est-à-dire d'obtenir d,&nbsp;sans passer 
+                        par p et q.</p>
+                        <p align="left">Deuxièmement, si une organisation avait 
+                        réussi à casser des clés de plus de 512 bits RSA, elle 
+                        le garderait certainement pour son pays et l'information 
+                        ne circulerait pas forcément dans le monde. Donc la 
+                        confiance qu'on lui accorde ne doit pas être une confiance 
+                        aveugle. Nombreux sont les systèmes de cryptage réputés 
+                        infaillibles qui ont été cassés par la suite.</p>
+                        <p align="left">Troisièmement,&nbsp;les conseils pour 
+                        ne laisser transparaître aucune faille de sécurité dans 
+                        le RSA se font de plus en plus nombreux avec les années 
+                        (principalement pour le choix de p, q et e).</p>
+                        <p align="left">&nbsp;</p>
+                        <p align="left">N'oublions pas que le 22 Août 1999, 
+                        un clé RSA de 512 bits a été cassée : un entier n de 
+                        155 chiffres décimaux a été factorisé.</p>
+                        <p align="left">Citons enfin&nbsp;le cas du &quot;RSA 
+                        for paranoids&quot; (paranoïaques) proposé par A. Shamir 
+                        (un des inventeurs du RSA) en 1995, qui était censé 
+                        rassurer les utilisateurs du RSA classique qui craignaient 
+                        des failles de sécurité. &quot;RSA for paranoids&quot; 
+                        permettait d'allonger la clé sans trop augmenter les 
+                        coûts de codage.</p>
+                        <p align="left">Résultat : 3 ans plus tard, ce prétendu 
+                        renforcement du RSA est cassé.</p>
+                        <p align="left">Ainsi, un des inventeurs du RSA, croyant 
+                        renforcer son système pour rassurer les paranoïaques, 
+                        a, au contraire, augmenté leurs craintes.</p>
+                        <p align="left">&nbsp;</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td width="1214">
+                        <table border="0" width="100%">
+                            <tr>
+                                <td width="402" align="center">                        <p><a href="3.htm"><img src="left.gif" align="left" width="40" height="40" border="0"></a>&nbsp;</p>
+</td>
+                                <td width="402" align="center">
+                                    <p><a href="sommaire.htm">Retour à l'index</a></p>
+</td>
+                                <td width="402" align="center">                        <p><a href="5.htm"><img src="right.gif" align="right" width="40" height="40" border="0"></a>&nbsp;</p>
+</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+<div id="xiti-logo">
+<a href="../" title="Annuaire">
+<script type="text/javascript">
+<!--
+Xt_param = 's=139727&p=';
+try {Xt_r = top.document.referrer;}
+catch(e) {Xt_r = document.referrer; }
+Xt_h = new Date();
+Xt_i = '<img width="80" height="15" border="0" ';
+Xt_i += 'src="http://logv24.xiti.com/vcg.xiti?'+Xt_param;
+Xt_i += '&hl='+Xt_h.getHours()+'x'+Xt_h.getMinutes()+'x'+Xt_h.getSeconds();
+if(parseFloat(navigator.appVersion)>=4)
+{Xt_s=screen;Xt_i+='&r='+Xt_s.width+'x'+Xt_s.height+'x'+Xt_s.pixelDepth+'x'+Xt_s.colorDepth;}
+document.write(Xt_i+'&ref='+Xt_r.replace(/[<>"]/g, '').replace(/&/g, '$')+'">');
+//-->
+</script></a></div>
+
+</body>
+
+</html>
