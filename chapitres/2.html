@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historique des techniques de cryptographie — TPE Cryptographie (2004)</title>
+  <meta name="author" content="wakaziva">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="site-title">TPE Cryptographie <span>wakaziva · 2004</span></a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../sommaire.html">Sommaire</a></li>
+        <li><a href="../demos.html">Démos</a></li>
+        <li><a href="../documents/index.html">Documents</a></li>
+        <li><a href="../mise-a-jour-2025.html">Mise à jour 2025</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <section class="section">
+      <div class="original-notice">
+        <strong>Contenu original — TPE 2004 :</strong> ce chapitre a été rédigé en 2003–2004 par les auteurs
+        du TPE (Terminale S, lycée Charlemagne). Le texte est reproduit tel quel ; seule la mise en page
+        a été modernisée. Voir aussi la <a href="../mise-a-jour-2025.html">mise à jour 2025 (générée par IA)</a>.
+      </div>
+
+      <div class="article">
+
+        <h1>Historique des techniques de cryptographie</h1>
+        <p style="text-align:center;"><img src="../images/BDs/calvin.jpg" alt="Calvin" style="max-width:400px;"></p>
+        <p>Depuis 3000 ans environ, les êtres humains ont tenu à garder secret certaines conversations. Pour cela, il y eut diverses techniques de cryptage reposant sur des principes méconnus des "espions" adverses.</p>
+
+        <h2>L'écriture invisible, au jus de citron</h2>
+        <p>Écrire un message à l'aide d'une plume trempée dans du jus de citron permet de rendre le message invisible. Pour le lire, il suffit d'approcher la feuille d'une flamme : le message apparaît en transparence.</p>
+        <p style="text-align:center;"><img src="../images/Historique/histstegano1.jpg" alt="Stéganographie" style="max-width:500px;"></p>
+
+        <h2>Le disque de Phaïstos</h2>
+        <p style="text-align:center;"><img src="../images/Historique/messara.JPG" alt="Fouilles de Phaïstos" style="max-width:400px;"></p>
+        <p>En 1908, sur une plaine crétoise, des archéologues exhument un disque d'argile recouvert de pictogrammes inconnus : 241 hiéroglyphes en 45 signes différents, estampillés en spirale sur les deux faces. À ce jour, personne n'a réussi à le déchiffrer de façon certaine.</p>
+        <p style="text-align:center;">
+          <img src="../images/Historique/facea1.jpg" alt="Face A" style="max-width:180px;">
+          <img src="../images/Historique/faceb1.jpg" alt="Face B" style="max-width:180px;">
+          <img src="../images/Historique/pdisque.jpg" alt="Disque de Phaïstos" style="max-width:180px;">
+        </p>
+
+        <h2>La technique du rouleau assyrien (scytale)</h2>
+        <p>Le message est écrit sur une feuille enroulée autour d'un rouleau d'un certain diamètre. Durant le transport, le message est illisible. Pour le lire, il faut enrouler la feuille autour d'un rouleau de même diamètre. C'est une technique de <em>transposition</em> : on modifie l'ordre des lettres.</p>
+        <p style="text-align:center;"><img src="../images/Historique/techniqueassyrienne.png" alt="Scytale" style="max-width:400px;"></p>
+
+        <h2>Le carré de Polybe</h2>
+        <p>Premier procédé de chiffrement par substitution : un carré de 25 cases où chaque lettre est représentée par deux chiffres (ligne, colonne). Ainsi e = 15, v = 51. Polybe proposait de transmettre ces nombres au moyen de torches.</p>
+
+        <h2>Le chiffre Atbash</h2>
+        <p>Inverser l'ordre des lettres de l'alphabet : A ↔ Z, B ↔ Y, C ↔ X, etc. Appliquer deux fois le chiffrement redonne le texte clair.</p>
+
+        <h2>Le décalage de César</h2>
+        <p style="text-align:center;"><img src="../images/Historique/cesar.gif" alt="César" style="max-width:60px;"> <img src="../images/Historique/caesar.jpg" alt="Jules César" style="max-width:80px;"></p>
+        <p>Chaque lettre est décalée d'un nombre fixe de crans dans l'alphabet. Avec un décalage de 3 : <code>AVE CAESAR MORITURI TE SALUTANT</code> devient <code>DYHFD HVDUP RULWX ULWHV DOXWDQW</code>. C'est un chiffrement à substitution monoalphabétique : <code>c(xi) = (xi + k) [26]</code>.</p>
+        <p><strong>Fiabilité :</strong> seulement 26 clés possibles, et l'analyse des fréquences de lettres casse immédiatement ce chiffre.</p>
+
+        <h2>Léonard de Vinci et l'écriture en miroir</h2>
+        <p style="text-align:center;"><img src="../images/Historique/vinci.jpg" alt="Léonard de Vinci" style="max-width:130px;"></p>
+        <p>Ambidextre, Léonard de Vinci écrivait à l'envers de la main gauche pour que personne ne puisse relire ses découvertes dans son dos.</p>
+        <p style="text-align:center;">
+          <img src="../images/Historique/vinci1.jpg" alt="Manuscrit" style="max-width:300px;">
+          <img src="../images/Historique/vinci2.jpg" alt="Écriture miroir" style="max-width:300px;">
+        </p>
+
+        <h2>Le chiffre de Trithème</h2>
+        <p style="text-align:center;"><img src="../images/Historique/tritheme.jpg" alt="Jean Trithème" style="max-width:120px;"></p>
+        <p>Jean Trithème (1462–1516), abbé allemand, publia en 1518 le premier ouvrage imprimé de cryptographie (<em>Polygraphiae</em>), proposant des alphabets où chaque lettre est remplacée par un mot ou groupe de mots.</p>
+
+        <h2>Le chiffre de Vigenère</h2>
+        <p style="text-align:center;"><img src="../images/Historique/vigenere.png" alt="Table de Vigenère" style="max-width:350px;"></p>
+        <p style="text-align:center;">
+          <img src="../images/Historique/codevig.jpg" alt="Chiffrer" style="max-width:100px;">
+          <img src="../images/Historique/decodvig.jpg" alt="Déchiffrer" style="max-width:100px;">
+          <img src="../images/js/vigenere.jpg" alt="Blaise de Vigenère" style="max-width:130px;">
+        </p>
+        <p>Amélioration décisive du chiffre de César : au lieu d'un seul alphabet décalé, on en utilise 26, pilotés par une clé répétée. <code>c(xi) = (xi + ki) [26]</code>. Charles Babbage a cassé ce chiffre au XIXe siècle en détectant les répétitions dues à la périodicité de la clé.</p>
+        <p style="text-align:center;">
+          <img src="../images/Historique/barres1.gif" alt="Substitution simple" style="max-width:250px;">
+          <img src="../images/Historique/barres2.gif" alt="Vigenère" style="max-width:250px;">
+        </p>
+
+        <h2>L'alphabet bilitère de Bacon</h2>
+        <p style="text-align:center;"><img src="../images/Historique/bacon.gif" alt="Francis Bacon" style="max-width:100px;"></p>
+        <p>Francis Bacon (1623) représentait chaque lettre par un groupe de 5 lettres A/B — l'ancêtre du code binaire (A=0, B=1). C'est une technique de <em>stéganographie</em> : le message secret est caché dans un texte de couverture.</p>
+
+        <h2>Le mécanisme de Jefferson</h2>
+        <p style="text-align:center;">
+          <img src="../images/Historique/jefferson2.jpg" alt="Disque de Jefferson" style="max-width:150px;">
+          <img src="../images/Historique/jefferson.gif" alt="Machine de Jefferson" style="max-width:300px;">
+        </p>
+        <p>Machine à cylindres rotatifs permettant des décalages automatiques des lettres. Précurseur des machines à rotors.</p>
+        <p style="text-align:center;"><img src="../images/Historique/jefferson3.gif" alt="Rouleaux" style="max-width:450px;"></p>
+
+        <h2>Enigma</h2>
+        <p style="text-align:center;"><img src="../images/Historique/enigma.jpg" alt="Machine Enigma" style="max-width:200px;"></p>
+        <p>Machine allemande de la Seconde Guerre mondiale combinant un tableau de connexions, trois rotors et un réflecteur. Chaque lettre tapée fait tourner le premier rotor d'un cran. Cassée par les cryptanalystes alliés (Turing à Bletchley Park), elle illustre que la sécurité mécanique finit toujours par céder devant la puissance de calcul et l'analyse statistique.</p>
+        <p style="text-align:center;">
+          <img src="../images/Historique/enigma1.jpg" alt="Rotor" style="max-width:180px;">
+          <img src="../images/Historique/enigma2.jpg" alt="Rotation" style="max-width:180px;">
+          <img src="../images/Historique/enigma3.jpg" alt="Schéma" style="max-width:300px;">
+        </p>
+    
+      </div>
+
+      <div class="pagination">
+        <a href="1.html">← Précédent</a>
+        <a href="../sommaire.html">Sommaire</a>
+        <a href="3.html">Suivant →</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Chapitre 2 · TPE 2003–2004 · Contenu original © wakaziva</p>
+  </div>
+</footer>
+
+</body>
+</html>

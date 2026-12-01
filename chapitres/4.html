@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les systèmes à clé publique (RSA) — TPE Cryptographie (2004)</title>
+  <meta name="author" content="wakaziva">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="site-title">TPE Cryptographie <span>wakaziva · 2004</span></a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../sommaire.html">Sommaire</a></li>
+        <li><a href="../demos.html">Démos</a></li>
+        <li><a href="../documents/index.html">Documents</a></li>
+        <li><a href="../mise-a-jour-2025.html">Mise à jour 2025</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <section class="section">
+      <div class="original-notice">
+        <strong>Contenu original — TPE 2004 :</strong> ce chapitre a été rédigé en 2003–2004 par les auteurs
+        du TPE (Terminale S, lycée Charlemagne). Le texte est reproduit tel quel ; seule la mise en page
+        a été modernisée. Voir aussi la <a href="../mise-a-jour-2025.html">mise à jour 2025 (générée par IA)</a>.
+      </div>
+
+      <div class="article">
+
+        <h1>Les systèmes à clé publique</h1>
+        <blockquote>« Ars ipsi secreta magistro » — Un cryptage n'est bon que s'il ne repose sur aucun secret.<br><small>— Jean Robert du Carlet, 1644</small></blockquote>
+        <p>Contrairement aux clés symétriques, une clé sert à crypter et une autre à décrypter. Il n'y a pas besoin de communiquer de clé secrète.</p>
+        <p style="text-align:center;">
+          <img src="../images/Clespubliques/sysasym.gif" alt="Système asymétrique" style="max-width:400px;"><br>
+          <img src="../images/Clespubliques/1.gif" alt="Étape 1" style="max-width:280px;">
+          <img src="../images/Clespubliques/2.gif" alt="Étape 2" style="max-width:280px;"><br>
+          <img src="../images/Clespubliques/3.gif" alt="Étape 3" style="max-width:280px;">
+          <img src="../images/Clespubliques/4.gif" alt="Étape 4" style="max-width:280px;"><br>
+          <img src="../images/Clespubliques/5.gif" alt="Étape 5" style="max-width:280px;">
+        </p>
+
+        <h2>Diffie-Hellman (1975)</h2>
+        <p>Premier système à clé publique : permet à deux personnes d'établir une clé secrète commune sur un canal non sécurisé. La sécurité repose sur la difficulté du <strong>logarithme discret</strong> : calculer g<sup>xy</sup> mod n est facile, mais retrouver x à partir de g<sup>x</sup> mod n est extrêmement difficile.</p>
+
+        <h2>Le RSA (Rivest, Shamir, Adleman — 1977)</h2>
+        <p style="text-align:center;"><img src="../images/RSA/RSA inventeurs.jpg" alt="Rivest, Shamir, Adleman" style="max-width:350px;"></p>
+        <p>La sécurité repose sur la difficulté de <strong>factoriser</strong> un grand nombre n = p × q en ses facteurs premiers p et q.</p>
+        <p style="text-align:center;"><img src="../images/RSA/facto.gif" alt="Factorisation" style="max-width:350px;"> <img src="../images/RSA/rsa.gif" alt="RSA" style="max-width:80px;"></p>
+        <p><strong>Génération des clés :</strong></p>
+        <ol>
+          <li>Choisir deux grands nombres premiers p et q</li>
+          <li>Calculer n = p × q</li>
+          <li>Choisir e premier avec (p−1)(q−1) → <strong>clé publique (n, e)</strong></li>
+          <li>Calculer d tel que e×d = 1 mod (p−1)(q−1) → <strong>clé privée (n, d)</strong></li>
+        </ol>
+        <p><strong>Chiffrement :</strong> c = m<sup>e</sup> mod n<br>
+        <strong>Déchiffrement :</strong> m = c<sup>d</sup> mod n = m<sup>ed</sup> mod n = m (grâce au théorème d'Euler)</p>
+        <p><strong>Exemple :</strong> p = 29, q = 31, e = 13, m = 123 → n = 899, d = 517, c = 123¹³ mod 899 = 402, et 402⁵¹⁷ mod 899 = 123.</p>
+        <p style="text-align:center;">
+          <img src="../images/RSA/commentchoisirsescles.jpg" alt="Choisir ses clés" style="max-width:350px;">
+          <img src="../images/RSA/recapitulationrsa.jpg" alt="Récapitulatif RSA" style="max-width:320px;">
+        </p>
+        <p style="text-align:center;"><img src="../images/RSA/schema.gif" alt="Schéma RSA" style="max-width:350px;"></p>
+
+        <h2>Exponentiation rapide</h2>
+        <p>Le TPE incluait deux programmes TI-83 Plus pour calculer A<sup>B</sup> mod N efficacement (méthode de l'exponentiation rapide, base 2).</p>
+        <p style="text-align:center;">
+          <img src="../images/algorithmes/algo1.jpg" alt="Algorithme 1" style="max-width:350px;"><br>
+          <img src="../images/algorithmes/algo2.jpg" alt="Algorithme 2" style="max-width:350px;">
+        </p>
+        <p>Voir les programmes dans le dossier <code>algorithmes/</code> du site original (<code>RSA.8XP</code>, <code>TPE.8XP</code>).</p>
+
+        <h2>Défauts du RSA</h2>
+        <ul>
+          <li>Sa sécurité n'a jamais été démontrée mathématiquement (c'est une constatation expérimentale)</li>
+          <li>Une clé RSA-512 bits a été cassée le 22 août 1999</li>
+          <li>Menacé par les ordinateurs quantiques (algorithme de Shor)</li>
+        </ul>
+    
+      </div>
+
+      <div class="pagination">
+        <a href="3.html">← Précédent</a>
+        <a href="../sommaire.html">Sommaire</a>
+        <a href="5.html">Suivant →</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Chapitre 4 · TPE 2003–2004 · Contenu original © wakaziva</p>
+  </div>
+</footer>
+
+</body>
+</html>

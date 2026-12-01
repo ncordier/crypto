@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mise à jour 2025 — TPE Cryptographie</title>
+  <meta name="description" content="Ce qui a changé en cryptographie depuis le TPE de 2004 : cryptographie post-quantique, courbes elliptiques, TLS 1.3, passkeys, blockchain, preuves à divulgation nulle de connaissance. Contenu généré par IA.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="site-title">TPE Cryptographie <span>wakaziva · 2004</span></a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="sommaire.html">Sommaire</a></li>
+        <li><a href="demos.html">Démos</a></li>
+        <li><a href="documents/index.html">Documents</a></li>
+        <li><a href="mise-a-jour-2025.html" class="active">Mise à jour 2025</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <section class="section">
+
+      <div class="ai-notice" style="margin-top:1rem;">
+        <strong>Avertissement important :</strong> l'intégralité de cette page a été <strong>générée par une
+        intelligence artificielle (Mistral AI, 2025)</strong>. Elle n'a pas été rédigée par les auteurs
+        originaux du TPE de 2004. Le contenu original et humain se trouve dans les
+        <a href="sommaire.html">10 chapitres de 2004</a>, présentés sans modification substantielle.
+        Cette page est un complément d'actualité à but pédagogique.
+      </div>
+
+      <h1 class="section-title" style="font-size:2rem;">Mise à jour 2025 : vingt ans après</h1>
+
+      <p style="color:var(--text-muted); font-size:1.05rem; margin-bottom:2rem;">
+        En 2004, ce TPE prédisait l'ordinateur quantique et la cryptographie quantique comme l'avenir.
+        Voici ce qui s'est réellement passé en vingt ans.
+      </p>
+
+      <!-- 1. HTTPS partout -->
+      <div class="article">
+        <h2>1. HTTPS est devenu la norme universelle</h2>
+        <p>
+          En 2004, la plupart des sites web étaient encore en HTTP non chiffré. Aujourd'hui,
+          <strong>plus de 95 % du trafic web mondial passe par HTTPS</strong>, grâce à
+          <strong>Let's Encrypt</strong> ( lancé en 2015), qui fournit des certificats TLS gratuits
+          et automatisés. Le cadenas dans la barre d'adresse est devenu banal.
+        </p>
+        <p>
+          Le protocole <strong>TLS 1.3</strong> (2018) a remplacé TLS 1.2 : handshake réduit à un
+          seul aller-retour, suppression des algorithmes faibles (MD5, SHA-1, RSA pour l'échange
+          de clés), et chiffrement systématique dès le début de la connexion.
+        </p>
+      </div>
+
+      <!-- 2. ECC -->
+      <div class="article">
+        <h2>2. La cryptographie à courbes elliptiques (ECC) a remplacé le RSA dans de nombreux usages</h2>
+        <p>
+          Le RSA du TPE (chapitre 4) utilise des clés de 2048 à 4096 bits. Les
+          <strong>courbes elliptiques</strong> (ECC) offrent le même niveau de sécurité avec des clés
+          de seulement <strong>256 bits</strong> — soit des calculs bien plus rapides, idéaux pour les
+          mobiles et les objets connectés.
+        </p>
+        <p>
+          On retrouve l'ECC partout : <strong>TLS</strong> (ECDHE pour l'échange de clés),
+          <strong>Bitcoin et Ethereum</strong> (signatures ECDSA sur la courbe secp256k1),
+          <strong>Signal</strong> (Double Ratchet avec courbes Curve25519),
+          <strong>SSH</strong>, et les <strong>puces de carte bancaire</strong>.
+          La courbe <strong>Ed25519</strong> (signatures EdDSA) est également très répandue.
+        </p>
+        <p>
+          La sécurité de l'ECC repose sur le <em>problème du logarithme discret elliptique</em>,
+          réputé encore plus difficile que la factorisation utilisée par RSA.
+        </p>
+      </div>
+
+      <!-- 3. AES -->
+      <div class="article">
+        <h2>3. AES est le chiffrement symétrique de référence</h2>
+        <p>
+          En 2004, le TPE évoquait le DES (56 bits), déjà cassé. Aujourd'hui,
+          <strong>AES (Advanced Encryption Standard)</strong>, standardisé en 2001 par le NIST,
+          est omniprésent : AES-128, AES-192 ou AES-256 selon le niveau de sécurité requis.
+          Il chiffre les disques (BitLocker, FileVault), les connexions Wi-Fi (WPA3),
+          les messageries (Signal, WhatsApp), et même les flux vidéo.
+        </p>
+        <p>
+          <strong>ChaCha20-Poly1305</strong>, une alternative plus rapide sur mobile (sans accélération
+          matérielle AES), est utilisée par TLS et WireGuard.
+        </p>
+      </div>
+
+      <!-- 4. Post-quantique -->
+      <div class="article">
+        <h2>4. La cryptographie post-quantique est arrivée (2024)</h2>
+        <p>
+          Le chapitre 6 du TPE (2004) prédisait qu'un ordinateur quantique rendrait le RSA inutilisable
+          grâce à <strong>l'algorithme de Shor</strong>. En août 2024, le <strong>NIST américain a
+          publié les premiers standards officiels de cryptographie post-quantique</strong> :
+        </p>
+        <table>
+          <tr><th>Standard</th><th>Nom</th><th>Usage</th><th>Famille mathématique</th></tr>
+          <tr><td>FIPS 203</td><td><strong>ML-KEM</strong> (Kyber)</td><td>Chiffrement / échange de clés</td><td>Réseaux (lattices)</td></tr>
+          <tr><td>FIPS 204</td><td><strong>ML-DSA</strong> (Dilithium)</td><td>Signature électronique</td><td>Réseaux (lattices)</td></tr>
+          <tr><td>FIPS 205</td><td><strong>SLH-DSA</strong> (SPHINCS+)</td><td>Signature (sans réseaux)</td><td>Fonctions de hachage</td></tr>
+        </table>
+        <p>
+          Ces algorithmes résistent à la fois aux ordinateurs classiques <em>et</em> quantiques.
+          Google, Apple (iMessage PQ3) et Signal ont déjà commencé à les déployer.
+        </p>
+        <p style="color:var(--accent-warm);">
+          <strong>Menace « Harvest Now, Decrypt Later » :</strong> des attaquants stockent aujourd'hui
+          des données chiffrées pour les déchiffrer plus tard quand un ordinateur quantique
+          suffisamment puissant existera. D'où l'urgence de migrer vers le post-quantique.
+        </p>
+      </div>
+
+      <!-- 5. Ordinateurs quantiques -->
+      <div class="article">
+        <h2>5. L'ordinateur quantique progresse — mais n'a pas (encore) cassé le RSA</h2>
+        <p>
+          En 2019, Google a annoncé la <em>suprématie quantique</em> avec son processeur Sycamore
+          (53 qubits). En 2023, IBM a dévoilé <strong>Condor</strong> (1121 qubits), et en 2024
+          <strong>Atom Computing</strong> a dépassé les 1000 qubits avec des atomes neutres.
+        </p>
+        <p>
+          Cependant, casser une clé RSA-2048 avec l'algorithme de Shor nécessiterait environ
+          <strong>20 millions de qubits physiques</strong> (à cause de la correction d'erreurs),
+          alors que les machines actuelles en comptent ~1000. Le RSA reste donc sûr pour l'instant,
+          mais la transition post-quantique est déjà lancée.
+        </p>
+      </div>
+
+      <!-- 6. Cryptographie quantique -->
+      <div class="article">
+        <h2>6. La cryptographie quantique (QKD) existe vraiment — mais reste de niche</h2>
+        <p>
+          Le protocole BB84 décrit dans le chapitre 6 (2004) est aujourd'hui commercialisé :
+          des réseaux de <strong>distribution quantique de clés (QKD)</strong> fonctionnent en Chine
+          (ligne Pékin–Shanghai, 2000 km), en Europe (OPENQKD), et des satellites comme
+          <strong>Micius</strong> (lancé en 2016) transmettent des clés quantiques entre continents.
+        </p>
+        <p>
+          Mais la QKD reste limitée par la distance (quelques centaines de km sur fibre optique)
+          et le coût. Elle complète plutôt qu'elle ne remplace la cryptographie classique.
+        </p>
+      </div>
+
+      <!-- 7. Passkeys -->
+      <div class="article">
+        <h2>7. Les passkeys remplacent progressivement les mots de passe</h2>
+        <p>
+          En 2004, le TPE vantait PGP pour chiffrer ses e-mails. Aujourd'hui, la tendance est inverse :
+          <strong>on chiffre de moins en moins manuellement</strong>, car le chiffrement est devenu
+          transparent (HTTPS, chiffrement de disque, messageries chiffrées de bout en bout).
+        </p>
+        <p>
+          Le maillon faible reste <strong>l'authentification</strong>. Les <strong>passkeys</strong>
+          (standard FIDO2 / WebAuthn, déployé par Apple, Google et Microsoft depuis 2023) remplacent
+          les mots de passe par des clés cryptographiques asymétriques stockées sur l'appareil :
+          empreinte digitale, reconnaissance faciale, ou code PIN. Phishing impossible, car la clé
+          privée ne quitte jamais l'appareil.
+        </p>
+      </div>
+
+      <!-- 8. Blockchain -->
+      <div class="article">
+        <h2>8. Blockchain et cryptomonnaies</h2>
+        <p>
+          Lancé en 2008, le <strong>Bitcoin</strong> a introduit la blockchain à grande échelle :
+          un registre distribué, immuable, sécurisé par la preuve de travail (PoW) et des fonctions
+          de hachage (SHA-256). <strong>Ethereum</strong> (2015) a ajouté les contrats intelligents
+          (smart contracts).
+        </p>
+        <p>
+          La cryptographie utilisée inclut ECDSA/secp256k1 pour les signatures, et de plus en plus
+          des <strong>preuves à divulgation nulle de connaissance (ZKP)</strong> — zk-SNARKs,
+          zk-STARKs — qui permettent de prouver une information sans la révéler (ex. : prouver
+          qu'on a plus de 18 ans sans donner sa date de naissance).
+        </p>
+      </div>
+
+      <!-- 9. IA et sécurité -->
+      <div class="article">
+        <h2>9. L'IA bouleverse aussi la sécurité informatique</h2>
+        <p>
+          Les grands modèles de langage servent désormais <strong>à la fois aux attaquants et aux
+          défenseurs</strong> : génération de phishing parfait, découverte de vulnérabilités
+          (fuzzing intelligent), mais aussi détection d'intrusions et analyse de logs.
+        </p>
+        <p>
+          La <strong>prompt injection</strong>, le <strong>poisoning de modèles</strong> et les
+          <strong>deepfakes</strong> sont de nouvelles menaces que la cryptographie classique ne
+          résout pas seule : elles relèvent de la vérification d'authenticité (C2PA, watermarking)
+          et de la confiance dans les chaînes d'approvisionnement logicielles (SBOM, SLSA).
+        </p>
+      </div>
+
+      <!-- 10. Bilan -->
+      <div class="article">
+        <h2>10. Bilan : les prédictions de 2004, 20 ans plus tard</h2>
+        <table>
+          <tr><th>Prédiction (2004)</th><th>Réalité (2025)</th></tr>
+          <tr>
+            <td>« L'ordinateur quantique rendra le RSA inutilisable »</td>
+            <td>Pas encore, mais la migration post-quantique est lancée (NIST 2024). Menace « harvest now, decrypt later ».</td>
+          </tr>
+          <tr>
+            <td>« La cryptographie quantique permettra un échange de clés inviolable »</td>
+            <td>La QKD existe commercialement (Chine, Europe, satellite Micius), mais reste de niche à cause du coût et de la distance.</td>
+          </tr>
+          <tr>
+            <td>« PGP démocratisera le chiffrement des e-mails »</td>
+            <td>PGP/GPG existe toujours, mais le chiffrement bout-en-bout des messageries (Signal, WhatsApp) l'a rendu transparent pour le grand public.</td>
+          </tr>
+          <tr>
+            <td>« Le masque jetable est le seul système inviolable »</td>
+            <td>Toujours vrai en théorie. En pratique, la QKD et le post-quantique offrent des alternatives adaptées aux infrastructures modernes.</td>
+          </tr>
+          <tr>
+            <td>Non anticipé</td>
+            <td>HTTPS omniprésent, ECC omniprésente, blockchain, passkeys, preuves à divulgation nulle, IA comme outil d'attaque et de défense.</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Disclaimer répété en bas -->
+      <div class="ai-notice">
+        <strong>Rappel :</strong> cette page « Mise à jour 2025 » est <strong>entièrement générée par IA</strong>.
+        Le contenu original et humain du TPE se trouve dans les <a href="sommaire.html">chapitres 1 à 10 (2004)</a>.
+        Cette mise à jour est fournie à titre informatif et pédagogique, sans garantie d'exhaustivité ni
+        d'exactitude absolue — vérifiez les faits importants auprès de sources primaires (NIST, IETF, publications académiques).
+      </div>
+
+      <div class="pagination">
+        <a href="demos.html">← Démos interactives</a>
+        <a href="sommaire.html">Sommaire →</a>
+      </div>
+
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>TPE original 2003–2004 © wakaziva · Mise à jour 2025 générée par Mistral AI</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'avenir de la cryptographie (en 2004) — TPE Cryptographie (2004)</title>
+  <meta name="author" content="wakaziva">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="site-title">TPE Cryptographie <span>wakaziva · 2004</span></a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../sommaire.html">Sommaire</a></li>
+        <li><a href="../demos.html">Démos</a></li>
+        <li><a href="../documents/index.html">Documents</a></li>
+        <li><a href="../mise-a-jour-2025.html">Mise à jour 2025</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <section class="section">
+      <div class="original-notice">
+        <strong>Contenu original — TPE 2004 :</strong> ce chapitre a été rédigé en 2003–2004 par les auteurs
+        du TPE (Terminale S, lycée Charlemagne). Le texte est reproduit tel quel ; seule la mise en page
+        a été modernisée. Voir aussi la <a href="../mise-a-jour-2025.html">mise à jour 2025 (générée par IA)</a>.
+      </div>
+
+      <div class="article">
+
+        <h1>L'avenir de la cryptographie</h1>
+        <p style="text-align:center;"><img src="../images/BDs/lechat.jpg" alt="Le Chat" style="max-width:550px;"></p>
+        <p>En 2004, les meilleurs systèmes combinaient chiffrement symétrique rapide et transmission sécurisée de la clé par RSA (comme PGP).</p>
+
+        <h2>L'ordinateur quantique</h2>
+        <p>S'il existait, il permettrait la factorisation quasi instantanée des grands nombres (algorithme de Shor, 1994), rendant le RSA inutilisable. Voir ce qui s'est réellement passé dans la <a href="../mise-a-jour-2025.html">mise à jour 2025</a>.</p>
+
+        <h2>La cryptographie quantique (QKD)</h2>
+        <p>Fondée sur la polarisation des photons et le principe d'incertitude d'Heisenberg : toute mesure perturbe le système quantique, donc toute tentative d'espionnage est détectée. Le protocole <strong>BB84</strong> (Bennett & Brassard, 1984) permet d'échanger une clé secrète de façon prouvablement sûre.</p>
+        <p style="text-align:center;">
+          <img src="../images/Quantique/cas1.jpg" alt="Cas 1" style="max-width:240px;">
+          <img src="../images/Quantique/cas2.jpg" alt="Cas 2" style="max-width:240px;">
+          <img src="../images/Quantique/cas3.jpg" alt="Cas 3" style="max-width:240px;">
+        </p>
+        <p>En février 2002, un message a été échangé sur 67 km entre Genève et Lausanne par l'équipe de Nicolas Gisin (Université de Genève) via un canal 100 % sécurisé.</p>
+        <p style="text-align:center;">
+          <img src="../images/Quantique/clef.jpg" alt="Échange de clé quantique" style="max-width:550px;"><br>
+          <img src="../images/Quantique/fiables.jpg" alt="Bits fiables" style="max-width:320px;"><br>
+          <img src="../images/Quantique/protocole quantique.jpg" alt="Protocole BB84" style="max-width:320px;">
+        </p>
+
+        <h2>Protocole BB84 en résumé</h2>
+        <ol>
+          <li>Alice envoie des photons polarisés aléatoirement (4 états : horizontal, vertical, +45°, −45°)</li>
+          <li>Bob mesure aléatoirement dans la base rectilinéaire (+) ou diagonale (×)</li>
+          <li>Ils comparent publiquement leurs choix de base (pas les résultats)</li>
+          <li>Ils ne gardent que les bits mesurés dans la bonne base</li>
+          <li>Un échantillon de bits sert à détecter un éventuel espion</li>
+        </ol>
+    
+      </div>
+
+      <div class="pagination">
+        <a href="5.html">← Précédent</a>
+        <a href="../sommaire.html">Sommaire</a>
+        <a href="7.html">Suivant →</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Chapitre 6 · TPE 2003–2004 · Contenu original © wakaziva</p>
+  </div>
+</footer>
+
+</body>
+</html>

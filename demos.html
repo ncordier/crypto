@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Démos interactives — TPE Cryptographie</title>
+  <meta name="description" content="Démos de cryptographie en direct : chiffre de César, Vigenère, Atbash, hachage SHA-256 et RSA. Tout se fait dans votre navigateur.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="site-title">TPE Cryptographie <span>wakaziva · 2004</span></a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="sommaire.html">Sommaire</a></li>
+        <li><a href="demos.html" class="active">Démos</a></li>
+        <li><a href="documents/index.html">Documents</a></li>
+        <li><a href="mise-a-jour-2025.html">Mise à jour 2025</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <section class="section">
+      <h2 class="section-title">Démos interactives</h2>
+      <p style="text-align:center; margin-bottom:0.5rem;">
+        <img src="images/js/cadenaso.gif" alt="Cadenas ouvert" style="height:28px; vertical-align:middle;">
+        <img src="images/js/engrenage.gif" alt="Engrenage" style="height:40px; vertical-align:middle; margin:0 0.5rem;">
+        <img src="images/js/cadenasf.gif" alt="Cadenas fermé" style="height:28px; vertical-align:middle;">
+      </p>
+      <p style="color:var(--text-muted); margin-bottom:1rem;">
+        Ces outils fonctionnent entièrement dans votre navigateur (JavaScript + Web Crypto API).
+        Aucune donnée n'est envoyée sur un serveur. Le code source est dans
+        <code>assets/js/demos.js</code>.
+      </p>
+
+      <!-- Caesar -->
+      <div class="demo-panel">
+        <h3>Chiffre de César</h3>
+        <label for="caesar-input">Texte clair (sera converti en majuscules)</label>
+        <textarea id="caesar-input" rows="3">AVE CAESAR MORITURI TE SALUTANT</textarea>
+        <label for="caesar-shift">Décalage : <strong id="caesar-shift-val">3</strong></label>
+        <input type="range" id="caesar-shift" min="0" max="25" value="3">
+        <div class="demo-btn-row">
+          <button class="demo-btn" onclick="document.getElementById('caesar-output').textContent = (function(){var s=parseInt(document.getElementById('caesar-shift').value,10);var t=document.getElementById('caesar-input').value.toUpperCase();var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';return t.split('').map(function(c){var i=A.indexOf(c);return i===-1?c:A[(i+s+26)%26];}).join('');})()">Chiffrer</button>
+          <button class="demo-btn secondary" id="caesar-decrypt">Déchiffrer</button>
+        </div>
+        <label>Résultat</label>
+        <div class="demo-output" id="caesar-output"></div>
+      </div>
+
+      <!-- Vigenère -->
+      <div class="demo-panel">
+        <h3>Chiffre de Vigenère <img src="images/js/vigenere.jpg" alt="Vigenère" style="height:50px; float:right; border-radius:6px;"></h3>
+        <label for="vigenere-input">Texte clair</label>
+        <textarea id="vigenere-input" rows="3">VIGENERE EST UN GENIE</textarea>
+        <label for="vigenere-key">Clé secrète</label>
+        <input type="text" id="vigenere-key" value="GRILLE">
+        <div class="demo-btn-row">
+          <button class="demo-btn" onclick="document.getElementById('vigenere-output').textContent = (function(){var t=document.getElementById('vigenere-input').value.toUpperCase();var k=document.getElementById('vigenere-key').value.toUpperCase().replace(/[^A-Z]/g,'');if(!k)return t;var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';var ki=0;return t.split('').map(function(c){var i=A.indexOf(c);if(i===-1)return c;var ks=A.indexOf(k[ki%k.length]);ki++;return A[(i+ks+26)%26];}).join('');})()">Chiffrer</button>
+          <button class="demo-btn secondary" id="vigenere-decrypt">Déchiffrer</button>
+        </div>
+        <label>Résultat</label>
+        <div class="demo-output" id="vigenere-output"></div>
+      </div>
+
+      <!-- Atbash -->
+      <div class="demo-panel">
+        <h3>Chiffre Atbash</h3>
+        <label for="atbash-input">Texte</label>
+        <textarea id="atbash-input" rows="2">ABCDEFGHIJKLM</textarea>
+        <label>Résultat (A↔Z, B↔Y, ...)</label>
+        <div class="demo-output" id="atbash-output"></div>
+      </div>
+
+      <!-- SHA-256 -->
+      <div class="demo-panel">
+        <h3>Hachage SHA-256</h3>
+        <label for="hash-input">Entrez n'importe quel texte — le haché apparaîtra instantanément</label>
+        <textarea id="hash-input" rows="2">Le chat est sur le tapis</textarea>
+        <label>Empreinte SHA-256 (64 caractères hexadécimaux)</label>
+        <div class="demo-output hash" id="hash-output"></div>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;">
+          Le moindre changement dans le texte produit un haché totalement différent (effet avalanche).
+        </p>
+      </div>
+
+      <!-- RSA -->
+      <div class="demo-panel">
+        <h3>RSA (démonstration pédagogique)</h3>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.75rem;">
+          Génère de petites clés RSA (32 bits) directement dans le navigateur avec BigInt.
+          Suffisant pour chiffrer un court message — en production, on utilise 2048 bits ou plus.
+        </p>
+        <div class="demo-btn-row">
+          <button class="demo-btn" id="rsa-generate">Générer des clés</button>
+        </div>
+        <div class="key-display">
+          <div class="key-box public" id="rsa-pubkey"><div class="key-label">Clé publique (e, n)</div>—</div>
+          <div class="key-box private" id="rsa-privkey"><div class="key-label">Clé privée (d, n)</div>—</div>
+        </div>
+        <label for="rsa-input">Message à chiffrer (court, ex. "TOP SECRET")</label>
+        <input type="text" id="rsa-input" value="TOP SECRET" maxlength="20">
+        <div class="demo-btn-row">
+          <button class="demo-btn" id="rsa-encrypt">Chiffrer avec la clé publique</button>
+          <button class="demo-btn secondary" id="rsa-decrypt">Déchiffrer avec la clé privée</button>
+        </div>
+        <label>Résultat</label>
+        <div class="demo-output" id="rsa-output"></div>
+      </div>
+
+      <div class="pagination">
+        <a href="sommaire.html">← Sommaire</a>
+        <a href="mise-a-jour-2025.html">Mise à jour 2025 →</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>TPE 2003–2004 · Contenu original © wakaziva · Démos JS 2025</p>
+  </div>
+</footer>
+
+<script src="assets/js/demos.js"></script>
+</body>
+</html>

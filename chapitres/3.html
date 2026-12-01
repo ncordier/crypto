@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les systèmes à clé privée — TPE Cryptographie (2004)</title>
+  <meta name="author" content="wakaziva">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="../index.html" class="site-title">TPE Cryptographie <span>wakaziva · 2004</span></a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../sommaire.html">Sommaire</a></li>
+        <li><a href="../demos.html">Démos</a></li>
+        <li><a href="../documents/index.html">Documents</a></li>
+        <li><a href="../mise-a-jour-2025.html">Mise à jour 2025</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <section class="section">
+      <div class="original-notice">
+        <strong>Contenu original — TPE 2004 :</strong> ce chapitre a été rédigé en 2003–2004 par les auteurs
+        du TPE (Terminale S, lycée Charlemagne). Le texte est reproduit tel quel ; seule la mise en page
+        a été modernisée. Voir aussi la <a href="../mise-a-jour-2025.html">mise à jour 2025 (générée par IA)</a>.
+      </div>
+
+      <div class="article">
+
+        <h1>Les systèmes à clé privée</h1>
+        <p>On peut comparer un algorithme à clé secrète à un coffre-fort : la clé est la combinaison. Ceux qui la possèdent peuvent ouvrir le coffre, déposer ou prendre un message et refermer. Dans la plupart des cas, la clé de chiffrement et la clé de déchiffrement sont identiques : on parle de <strong>clés symétriques</strong>.</p>
+        <p style="text-align:center;">
+          <img src="../images/Clespubliques/syssym.gif" alt="Système symétrique" style="max-width:400px;"><br>
+          <img src="../images/Clespubliques/cryptage_symetrique.gif" alt="Cryptage symétrique" style="max-width:500px;">
+        </p>
+        <p>Cette technique pose deux problèmes :</p>
+        <ul>
+          <li>Comment transmettre ces clés confidentiellement ?</li>
+          <li>Dans un réseau de N participants, il faut gérer N×(N−1)/2 clés (45 clés pour 10 participants).</li>
+        </ul>
+
+        <h2>Le masque jetable (one-time pad)</h2>
+        <p>Le seul algorithme connu comme étant <strong>indécryptable</strong> : c'est un chiffre de Vigenère dont la clé est aussi longue que le message, générée aléatoirement, utilisée une seule fois. Inventé par Gilbert Vernam (1917), perfectionné par Joseph Mauborgne (1918).</p>
+        <p>Pour l'utiliser en toute sécurité, il faut :</p>
+        <ul>
+          <li>Choisir une clé aussi longue que le texte à chiffrer</li>
+          <li>Utiliser une clé formée de caractères aléatoires</li>
+          <li>Protéger la clé</li>
+          <li>Ne jamais réutiliser une clé</li>
+        </ul>
+        <p>Le problème reste la <strong>distribution des clés</strong> — résolu par la cryptographie à clé publique.</p>
+    
+      </div>
+
+      <div class="pagination">
+        <a href="2.html">← Précédent</a>
+        <a href="../sommaire.html">Sommaire</a>
+        <a href="4.html">Suivant →</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Chapitre 3 · TPE 2003–2004 · Contenu original © wakaziva</p>
+  </div>
+</footer>
+
+</body>
+</html>
