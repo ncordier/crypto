@@ -2,10 +2,10 @@
       "http://www.w3.org/TR/html4/loose.dtd">
 <html>
 <head>
-  <meta http-equiv="content-type" content="text/html; charset=iso-8859-1">
-  <title>Complément : Les nombres premiers</title>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <title>ComplÃ©ment : Les nombres premiers</title>
 <meta name="author" content="wakaziva">
-<meta name="keywords" content="cryptographie wakaziva terminale tpe moderne mathématiques diffie hellman rsa publique privée clé chiffrement cryptage décryptage déchiffrement sécurité pgp">
+<meta name="keywords" content="cryptographie wakaziva terminale tpe moderne mathÃ©matiques diffie hellman rsa publique privÃ©e clÃ© chiffrement cryptage dÃ©cryptage dÃ©chiffrement sÃ©curitÃ© pgp">
 </head>
 
 <body bgcolor="white" text="black" link="blue" vlink="purple" alink="red" background="../images/0.jpg">
@@ -21,56 +21,56 @@
                 </tr>
                 <tr>
                     <td width="1214" align="center"><SPAN 
-style="font-size:16pt; color:rgb(153,51,102);"><b><u>Complément</u>&nbsp;: les 
+style="font-size:16pt; color:rgb(153,51,102);"><b><u>ComplÃ©ment</u>&nbsp;: les 
                         nombres premiers</b></SPAN>
                         <p>&nbsp;</p>
                         <p align="center">Les 
-                        nombres premiers sont les&nbsp;entiers naturels p n’ayant 
+                        nombres premiers sont les&nbsp;entiers naturels p nÂ’ayant 
                         pour diviseurs que 1 et p, </p>
                         <p align="center">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ou 
-                        les entiers relatifs p n’ayant pour diviseurs que 1, 
+                        les entiers relatifs p nÂ’ayant pour diviseurs que 1, 
                         - 1, p et - p.</p>
                         <p align="center">Tout 
-                        nombre entier se décompose sous la forme unique d’un 
+                        nombre entier se dÃ©compose sous la forme unique dÂ’un 
                         produit de facteurs premiers.</p>
-                        <p><span style="font-size:8pt;">Encyclopédie Microsoft® 
-                        Encarta® 2002. © 1993-2001 Microsoft Corporation. Tous 
-                        droits réservés.</span></p>
+                        <p><span style="font-size:8pt;">EncyclopÃ©die MicrosoftÂ® 
+                        EncartaÂ® 2002. Â© 1993-2001 Microsoft Corporation. Tous 
+                        droits rÃ©servÃ©s.</span></p>
                         <p>&nbsp;</p>
                         <p>&nbsp;</p>
-                        <p align="left">Nous allons tenter de démontrer que 
-                        le système RSA permet de retrouver le message original, 
-                        après chiffrement et déchiffrement, c'est-à-dire 
+                        <p align="left">Nous allons tenter de dÃ©montrer que 
+                        le systÃ¨me RSA permet de retrouver le message original, 
+                        aprÃ¨s chiffrement et dÃ©chiffrement, c'est-Ã -dire 
                         x^ed = x [n] avec x le message sous forme de chiffres 
                         et n = pq avec p et q deux nombres premiers distincts.</p>
                         <p align="center">&nbsp;</p>
-                        <p align="center"><u>Méthode utilisant une conjecture 
+                        <p align="center"><u>MÃ©thode utilisant une conjecture 
                         personnelle venue en premier</u> :</p>
                         <p align="center">&nbsp;</p>
                         <p align="center">Soit x un  entier naturel 
                         quelconque</p>
                         <p align="center">Soient p et q deux entiers naturels 
-                        distincts quelconques&nbsp;très grands</p>
+                        distincts quelconques&nbsp;trÃ¨s grands</p>
                         <p align="center">On a x &lt; p et x &lt; q car p et 
-                        q sont très grands</p>
+                        q sont trÃ¨s grands</p>
                         <p align="center">&nbsp;</p>
                         <p align="center">Si p est premier,</p>
-                        <p align="center">d'après le petit théorème de Fermat, 
+                        <p align="center">d'aprÃ¨s le petit thÃ©orÃ¨me de Fermat, 
                         x^(p-1) = 1 [p]</p>
                         <p align="center">&nbsp;</p>
                         <p align="center">Si q est premier,</p>
-                        <p align="center">d'après le petit théorème de Fermat, 
+                        <p align="center">d'aprÃ¨s le petit thÃ©orÃ¨me de Fermat, 
                         x^(q-1) = 1 [q]</p>
                         <p align="center">&nbsp;</p>
                         <p align="center">On a ainsi (x^(p-1))^(q-1) = 1 [q]</p>
                         <p align="center">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;et (x^(q-1))^(p-1) = 1 [p]</p>
                         <p align="center">&lt;=&gt; x^(p-1)(q-1) = 1 [q] = 1 
                         [p]</p>
-                        <p align="center">Nous pouvons en déduire que  x^(p-1)(q-1) = 1 [pq]</p>
+                        <p align="center">Nous pouvons en dÃ©duire que  x^(p-1)(q-1) = 1 [pq]</p>
                         <p align="center">car p et q sont premiers et que l'on 
                         utilise (p-1)(q-1) en exposant de x</p>
-                        <p align="center">(aucun contre-exemple n'a été trouvé 
-                        à ce jour)</p>
+                        <p align="center">(aucun contre-exemple n'a Ã©tÃ© trouvÃ© 
+                        Ã  ce jour)</p>
                         <p align="center">Soit e et d &nbsp;des entiers naturels&nbsp;tels 
                         que ed = 1 [(p-1)(q-1)]</p>
                         <p align="center">On a x*x^k(p-1)(q-1) = x^ed avec k 
@@ -79,12 +79,12 @@ style="font-size:16pt; color:rgb(153,51,102);"><b><u>Complément</u>&nbsp;: les
                         <p align="center">Par produit, x^ed = x*1 = x [pq]</p>
                         <p align="center">CQFD</p>
                         <p align="center">&nbsp;</p>
-                        <p align="center"><u>Méthode utilisant le théorème d'Euler 
+                        <p align="center"><u>MÃ©thode utilisant le thÃ©orÃ¨me d'Euler 
                         venue par la suite</u> 
                         :</p>
                         <p align="center">&nbsp;</p>
-                        <p align="center">Si n est un entier supérieur ou égal 
-                        à 2, phy(n) représente le nombre d'entiers compris entre 
+                        <p align="center">Si n est un entier supÃ©rieur ou Ã©gal 
+                        Ã  2, phy(n) reprÃ©sente le nombre d'entiers compris entre 
                         1 et n inclus, et premiers avec n.</p>
                         <p align="center">Ainsi si n est premier, phy(n) &nbsp;= 
                         n-1</p>
@@ -94,16 +94,16 @@ style="font-size:16pt; color:rgb(153,51,102);"><b><u>Complément</u>&nbsp;: les
                         phy(n) = (p-1)(q-1)</p>
                         <p align="center">&nbsp;</p>
                         <p align="center">Soit x, un entier naturel et n un 
-                        entier naturel supérieur ou égal à 2,</p>
-                        <p align="center">le théorème d'Euler affirme que x^phy(n) 
+                        entier naturel supÃ©rieur ou Ã©gal Ã  2,</p>
+                        <p align="center">le thÃ©orÃ¨me d'Euler affirme que x^phy(n) 
                         = 1 [n]</p>
                         <p align="center">&nbsp;</p>
                         <p align="center">Dans le cas du RSA, ed = 1 [phy(n)]  = k*phy(n) + 1 avec k un entier relatif</p>
                         <p align="center">donc x^ed = x*(x^phy(n))^k [n] = x*(1^k) [n] &nbsp;= 
                         x*1 [n] = x [n]</p>
                         <p align="center">&nbsp;</p>
-                        <p align="center">Après chiffrement, x devient x^e.</p>
-                        <p align="center">Après déchiffrement, x^e devient x^ed.</p>
+                        <p align="center">AprÃ¨s chiffrement, x devient x^e.</p>
+                        <p align="center">AprÃ¨s dÃ©chiffrement, x^e devient x^ed.</p>
                         <p align="center">On retrouve bien x, puisque x^ed = 
                         x [n]</p>
                         <p align="center">&nbsp;</p>
@@ -116,7 +116,7 @@ style="font-size:16pt; color:rgb(153,51,102);"><b><u>Complément</u>&nbsp;: les
                                 <td width="402" align="center">                        <p><a href="7.htm"><img src="../images/left.gif" align="left" width="40" height="40" border="0"></a>&nbsp;</p>
 </td>
                                 <td width="402" align="center">
-                                    <p><a href="sommaire.htm">Retour à l'index</a></p>
+                                    <p><a href="sommaire.htm">Retour Ã  l'index</a></p>
 </td>
                                 <td width="402" align="center">                        <p><a href="9.htm"><img src="../images/right.gif" align="right" width="40" height="40" border="0"></a>&nbsp;</p>
 </td>
