@@ -1,0 +1,46 @@
+# TPE Cryptographie — version modernisée (2025)
+
+Version modernisée du site TPE original de 2004, sans modifier les fichiers d'origine.
+
+## Structure
+
+```
+modern/
+├── index.html              # Page d'accueil
+├── sommaire.html           # Sommaire (chapitres 2004 + ajouts 2025)
+├── demos.html              # Démos interactives (César, Vigenère, Atbash, SHA-256, RSA)
+├── mise-a-jour-2025.html   # Mise à jour 2025 — CONTENU GÉNÉRÉ PAR IA (avertissement affiché)
+├── chapitres/
+│   └── 1.html … 10.html    # Les 10 chapitres originaux de 2004, contenu préservé
+├── documents/
+│   ├── index.html          # Index des synthèses lisibles en ligne
+│   └── fiche-de-synth-se-*.html  # 4 synthèses personnelles (RTF → HTML)
+├── archive/                # Site original 2004 (12 .htm) — ressources partagées via ../
+├── images/                 # Images + texture 0.jpg + flèches (copie unique)
+├── pdfs/                   # PDF originaux (copie unique, aussi utilisés par archive/)
+├── plus/                   # Zips originaux prog.zip / perso.zip (copie unique)
+├── assets/
+│   ├── css/style.css       # Style moderne, palette inspirée de l'original 2004
+│   └── js/demos.js         # Démos interactives (BigInt pour RSA), 100 % client-side
+```
+
+## Contenu original vs. IA
+
+- **Chapitres 1–10, documents/, archive/** : contenu humain original de 2004 (TPE Terminale S),
+  avec bandeau « Contenu original — TPE 2004 ».
+- **mise-a-jour-2025.html** : rédigée entièrement par IA (Mistral AI, 2025), avertissement en haut
+  et en bas de page.
+- **demos.html** : outils JavaScript exécutés localement dans le navigateur.
+
+## Déploiement (GitHub Pages)
+
+Pousser le contenu de `modern/` à la racine du repo, puis Settings → Pages →
+Deploy from branch → `/ (root)`.
+
+## Aperçu local
+
+```bash
+cd modern
+python -m http.server 8000
+# ouvrir http://localhost:8000
+```
