@@ -8,8 +8,9 @@
 **Problématique retenue** : « Comment fonctionne la cryptographie moderne, et à quoi sert-elle ? »
 
 > Transcription du cahier de bord (27 pages photographiées ; la page `PICT0014.JPG` est
-> manquante). Version texte intégral, sans images — les photos restent dans `photos_organisees/`
-> et les transcriptions page par page dans `transcription/`.
+> manquante). Version texte intégral, sans images — les photos et les transcriptions page par
+> page restent dans les dossiers `photos_organisees/` et `transcription/` du projet original
+> « Carnet de bord », non inclus dans ce site.
 
 ## Sommaire
 
@@ -24,18 +25,18 @@
 - [03/11/2003 — Les nombres premiers et l'architecture du programme](#03112003--les-nombres-premiers-et-larchitecture-du-programme)
 - [05/11/2003 — CD-ROM, site internet et recherches](#05112003--cd-rom-site-internet-et-recherches)
 - [07/11/2003 — Séance 6 : Euclide, Gauss, exposant en base 2](#07112003--séance-6--euclide-gauss-exposant-en-base-2)
-- [14/11–17/11/2003 — Séance 7 : la méthode de la base 2 fonctionne](#14112003-17112003--séance-7--la-méthode-de-la-base-2-fonctionne)
-- [18/11–20/11/2003 — Corrections et limite des 13 chiffres](#18112003-20112003--corrections-et-limite-des-13-chiffres)
+- [14/11–17/11/2003 — Séance 7 : la méthode de la base 2 fonctionne](#14112003--17112003--séance-7--la-méthode-de-la-base-2-fonctionne)
+- [18/11–20/11/2003 — Corrections et limite des 13 chiffres](#18112003--20112003--corrections-et-limite-des-13-chiffres)
 - [24/11/2003 — Séance 8 : Visual Basic et Maple](#24112003--séance-8--visual-basic-et-maple)
 - [26/11 et 28/11/2003 — Débat sur la problématique, séance 9](#26112003-et-28112003--débat-sur-la-problématique-séance-9)
 - [01/12 et 02/12/2003 — Théorème d'Euler, architecture du site](#01122003-et-02122003--théorème-deuler-architecture-du-site)
 - [05/12/2003 — Réunion 10 : Blackbox](#05122003--réunion-10--blackbox)
 - [10/12/2003 — Réunion chez Mathias : partage du travail](#10122003--réunion-chez-mathias--partage-du-travail)
-- [11/12–14/12/2003 — Le site en ligne, Blackbox, test de Lucas](#11122003-14122003--le-site-en-ligne-blackbox-test-de-lucas)
+- [11/12–14/12/2003 — Le site en ligne, Blackbox, test de Lucas](#11122003--14122003--le-site-en-ligne-blackbox-test-de-lucas)
 - [15/12 et 17/12/2003 — Design, historique, grille de Vigenère](#15122003-et-17122003--design-historique-grille-de-vigenère)
 - [19/12 et 31/12/2003 — Liste « à faire », site terminé](#19122003-et-31122003--liste--à-faire--site-terminé)
 - [02/01/2004 — Nombres premiers indispensables au RSA](#02012004--nombres-premiers-indispensables-au-rsa)
-- [03/01/2004 — « Ça y est ! Le programme marche ! »](#03012004--ça-y-est--le-programme-marche)
+- [03/01/2004 — « Ça y est ! Le programme marche ! »](#03012004---ça-y-est--le-programme-marche--)
 - [Janvier 2004 — Programmation, historique, entropie](#janvier-2004--programmation-historique-entropie)
 
 ---
