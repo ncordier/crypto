@@ -1,16 +1,13 @@
 # Carnet de bord — TPE Cryptographie
 
 **Classe de TS3, année scolaire 2003-2004**
-**Élèves** : Nicolas, Mickaël, Nicolas, Mathias
+**Élèves** : Nicolas Cherin, Mickaël Chen, Nicolas Cordier, Mathias Kende
 **Professeurs référents** : Mme Malric (mathématiques), M. Meunier (informatique)
 **Thème** : Formes et structures
 
 **Problématique retenue** : « Comment fonctionne la cryptographie moderne, et à quoi sert-elle ? »
 
-> Transcription du cahier de bord (27 pages photographiées ; la page `PICT0014.JPG` est
-> manquante). Version texte intégral, sans images — les photos et les transcriptions page par
-> page restent dans les dossiers `photos_organisees/` et `transcription/` du projet original
-> « Carnet de bord », non inclus dans ce site.
+> Transcription du cahier de bord (27 pages photographiées).
 
 ## Sommaire
 
@@ -19,9 +16,12 @@
 - [03/10/2003 — Séance 3 : constitution du groupe](#03102003--séance-3--constitution-du-groupe)
 - [07/10/2003 — Première idée de problématique](#07102003--première-idée-de-problématique)
 - [10/10/2003 — Séance 4 : RSA, PGP et plan du TPE](#10102003--séance-4--rsa-pgp-et-plan-du-tpe)
-- [11/10 et 15/10/2003 — PGP et congruence ed ≡ 1 [z]](#11102003-et-15102003--pgp-et-congruence-ed--1-z)
+- [11/10/2003 — PGP](#11102003--pgp)
+- [15/10/2003 — congruence ed ≡ 1 [z]](#15102003--congruence-ed--1-z)
 - [17/10/2003 — Séance 5 : preuve de l'unicité de d](#17102003--séance-5--preuve-de-lunicité-de-d)
+- [18/10/2003 — Présentation Flash](#18102003--—--Présentation--Flash)
 - [20/10/2003 — Programme TI-BASIC des clefs RSA](#20102003--programme-ti-basic-des-clefs-rsa)
+- [23/10/2003 — Amélioration Flash](#23102003--—--Amélioration--Flash)
 - [03/11/2003 — Les nombres premiers et l'architecture du programme](#03112003--les-nombres-premiers-et-larchitecture-du-programme)
 - [05/11/2003 — CD-ROM, site internet et recherches](#05112003--cd-rom-site-internet-et-recherches)
 - [07/11/2003 — Séance 6 : Euclide, Gauss, exposant en base 2](#07112003--séance-6--euclide-gauss-exposant-en-base-2)
@@ -84,11 +84,15 @@ Analyse des techniques de chiffrement modernes.
 4. Intérêt (nombres premiers, cartes bancaires, …)
 5. Conclusion : ouverture sur le cryptage quantique
 
-## 11/10/2003 et 15/10/2003 — PGP et congruence ed ≡ 1 [z]
+## 11/10/2003 — PGP
 
 
 - Lectures sur le sujet ; mise en commun des informations trouvées.
 - Installation du logiciel gratuit **PGP** (« Pretty Good Privacy ») chez Mickaël et Nicolas, en vue de comprendre son fonctionnement.
+
+## 15/10/2003 — congruence ed ≡ 1 [z]
+
+
 - Recherches sur la congruence (pas encore vue en cours) : recherche de `d` tel que **`ed ≡ 1 [z]`**, avec `e` et `z` premiers entre eux.
 
 ## 17/10/2003 — Séance 5 : preuve de l'unicité de d
@@ -98,17 +102,25 @@ Analyse des techniques de chiffrement modernes.
 - Preuve de l'existence et de l'unicité de `d` ; on peut le retrouver par l'**algorithme d'Euclide** (puis en le remontant).
 - Il reste à vérifier que `D(C(m)) = m`, avec chiffrement `x → x^e ≡ C(x) [n]` et déchiffrement `c → c^d ≡ D(c) [n]` (`0 ≤ C(m) < n`, `0 ≤ D(c) < n`).
 
+## 18/10/2003 — Présentation Flash
+
+
+- Premier début d'une présentation avec Flash.
+
 ## 20/10/2003 — Programme TI-BASIC des clefs RSA
 
 
-- 18/10 : premier début d'une présentation avec Flash.
 - Après de nombreuses tentatives, nous avons réussi à programmer en **TI-BASIC** un programme donnant `n`, `z`, `e` et `d` à partir de deux nombres premiers `p` et `q` :
   - `z = (p−1)(q−1)`, `n = p·q`, `PGCD(n ; e) = 1`, `ed ≡ 1 [z]`.
+
+## 23/10/2003 — Amélioration Flash
+
+
+- Amélioration de la présentation flash.
 
 ## 03/11/2003 — Les nombres premiers et l'architecture du programme
 
 
-- 23/10 : amélioration de la présentation flash.
 - Mathias a remarqué un fait troublant : un fichier contenant les nombres premiers jusqu'à 1 000 est environ 10 fois moins gros que jusqu'à 10 000, lui-même 10 fois moins gros que jusqu'à 100 000, et ce jusqu'à au moins 100 000 000 (facteur 10, ou 9,2–9,3).
 - Après le cours de spécialité maths, discussion au foyer du lycée sur l'**architecture du programme**.
 
@@ -123,8 +135,6 @@ Analyse des techniques de chiffrement modernes.
 
 - Méthodes de calcul dans N grâce au **théorème d'Euclide** et de **Gauss**, et calcul de `e` dans `2^d ≡ e [n]` sans élever `x` à la puissance `d`.
 - Dans la semaine : début de la programmation d'un algorithme de reste dans une division euclidienne — Nicolas par des soustractions, Mickaël par une division.
-
-> **Page manquante** : `PICT0014.JPG` n'existe pas dans le dossier (entre le 07/11 et le 14/11/2003).
 
 ## 14/11/2003 – 17/11/2003 — Séance 7 : la méthode de la base 2 fonctionne
 
