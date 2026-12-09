@@ -602,3 +602,56 @@ a.btn-outline:hover {
   .site-header, .site-footer, .pagination, .demo-panel { display: none; }
   .article { border: none; background: white; }
 }
+
+/* ---------- Lightbox (click to enlarge) ---------- */
+
+.article img,
+.hero img {
+  cursor: zoom-in;
+}
+
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.92);
+  display: none;
+  overflow: auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.lightbox-overlay.open {
+  display: block;
+}
+
+.lightbox-overlay img {
+  max-width: none;
+  max-height: none;
+  width: auto;
+  height: auto;
+  margin: auto;
+  border: 1px solid #555;
+  border-radius: 8px;
+  cursor: zoom-out;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1001;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #666;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
