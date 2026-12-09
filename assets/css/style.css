@@ -325,19 +325,21 @@ a.btn-outline:hover {
   font-size: 0.9rem;
 }
 
-.article table td,
-.article table th {
+/* Tables de données (avec bordure, comme en 2004) ; les tables de mise en
+   page sans bordure (border="0") restent transparentes, comme à l'origine. */
+.article table:not([border="0"]) td,
+.article table:not([border="0"]) th {
   border: 1px solid var(--border);
   padding: 0.4rem 0.7rem;
   text-align: center;
 }
 
-.article table tr:nth-child(odd) td {
+.article table:not([border="0"]) tr:nth-child(odd) td {
   background: var(--table-yellow);
 }
 
-.article table tr:first-child th,
-.article table tr:first-child td {
+.article table:not([border="0"]) tr:first-child th,
+.article table:not([border="0"]) tr:first-child td {
   background: var(--table-blue);
   color: #fff;
   font-weight: 600;
