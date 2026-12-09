@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Complément : les nombres premiers — TPE Cryptographie (2004)</title>
+  <title>Complément : Les nombres premiers — TPE Cryptographie (2004)</title>
   <meta name="author" content="wakaziva">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
@@ -30,22 +30,131 @@
     <section class="section">
       <div class="original-notice">
         <strong>Contenu original — TPE 2004 :</strong> ce chapitre a été rédigé en 2003–2004 par les auteurs
-        du TPE (Terminale S, lycée Charlemagne). Le texte est reproduit tel quel ; seule la mise en page
+        du TPE (Terminale S, lycée Charlemagne). Le texte est reproduit intégralement tel quel ; seule la mise en page
         a été modernisée. Voir aussi la <a href="../mise-a-jour-2026.html">mise à jour 2026 (générée par IA)</a>.
       </div>
 
       <div class="article">
 
-        <h1>Complément : les nombres premiers</h1>
-        <p>Les nombres premiers sont les entiers naturels p n'ayant pour diviseurs que 1 et p. Tout nombre entier se décompose de façon unique en un produit de facteurs premiers.</p>
+<table border="0">
+    <tr>
+        <td>
+            <table border="0">
+                
+                <tr>
+                    <td style="text-align:center">
+<h1>Complément&nbsp;: les 
+                        nombres premiers</h1>
 
-        <h2>Preuve que le RSA fonctionne (x<sup>ed</sup> = x [n])</h2>
-        <p><strong>Méthode du petit théorème de Fermat :</strong> si p est premier, x<sup>p−1</sup> = 1 [p]. Avec n = p×q, on montre que x<sup>(p−1)(q−1)</sup> = 1 [pq]. Comme ed = k(p−1)(q−1) + 1, on a x<sup>ed</sup> = x × (x<sup>(p−1)(q−1)</sup>)<sup>k</sup> = x × 1 = x [n]. CQFD.</p>
+                        
+                        <p style="text-align:center">Les 
+                        nombres premiers sont les&nbsp;entiers naturels p nayant 
+                        pour diviseurs que 1 et p, </p>
+                        <p style="text-align:center">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ou 
+                        les entiers relatifs p nayant pour diviseurs que 1, 
+                        - 1, p et - p.</p>
+                        <p style="text-align:center">Tout 
+                        nombre entier se décompose sous la forme unique dun 
+                        produit de facteurs premiers.</p>
+                        <p><span style="font-size:8pt">Encyclopédie Microsoft® 
+                        Encarta® 2002. © 1993-2001 Microsoft Corporation. Tous 
+                        droits réservés.</span></p>
+                        
+                        
+                        <p style="text-align:left">Nous allons tenter de démontrer que 
+                        le système RSA permet de retrouver le message original, 
+                        après chiffrement et déchiffrement, c'est-à-dire 
+                        x^ed = x [n] avec x le message sous forme de chiffres 
+                        et n = pq avec p et q deux nombres premiers distincts.</p>
+                        
+                        
+<h2>Méthode utilisant une conjecture 
+                        personnelle venue en premier</h2>
 
-        <h2>Méthode par le théorème d'Euler</h2>
-        <p>φ(n) = (p−1)(q−1) pour n = pq. Le théorème d'Euler affirme que si pgcd(x, n) = 1, alors x<sup>φ(n)</sup> = 1 [n]. Donc x<sup>ed</sup> = x [n].</p>
-        <p>Après chiffrement, x devient x<sup>e</sup> ; après déchiffrement, x<sup>e</sup> redevient x<sup>ed</sup> = x [n]. On retrouve bien le message original.</p>
-    
+                        
+                        <p style="text-align:center">Soit x un  entier naturel 
+                        quelconque</p>
+                        <p style="text-align:center">Soient p et q deux entiers naturels 
+                        distincts quelconques&nbsp;très grands</p>
+                        <p style="text-align:center">On a x &lt; p et x &lt; q car p et 
+                        q sont très grands</p>
+                        
+                        <p style="text-align:center">Si p est premier,</p>
+                        <p style="text-align:center">d'après le petit théorème de Fermat, 
+                        x^(p-1) = 1 [p]</p>
+                        
+                        <p style="text-align:center">Si q est premier,</p>
+                        <p style="text-align:center">d'après le petit théorème de Fermat, 
+                        x^(q-1) = 1 [q]</p>
+                        
+                        <p style="text-align:center">On a ainsi (x^(p-1))^(q-1) = 1 [q]</p>
+                        <p style="text-align:center">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;et (x^(q-1))^(p-1) = 1 [p]</p>
+                        <p style="text-align:center">&lt;=&gt; x^(p-1)(q-1) = 1 [q] = 1 
+                        [p]</p>
+                        <p style="text-align:center">Nous pouvons en déduire que  x^(p-1)(q-1) = 1 [pq]</p>
+                        <p style="text-align:center">car p et q sont premiers et que l'on 
+                        utilise (p-1)(q-1) en exposant de x</p>
+                        <p style="text-align:center">(aucun contre-exemple n'a été trouvé 
+                        à ce jour)</p>
+                        <p style="text-align:center">Soit e et d &nbsp;des entiers naturels&nbsp;tels 
+                        que ed = 1 [(p-1)(q-1)]</p>
+                        <p style="text-align:center">On a x*x^k(p-1)(q-1) = x^ed avec k 
+                        un entier relatif tel que ed = k (p-1)(q-1) + 1</p>
+                        
+                        <p style="text-align:center">Par produit, x^ed = x*1 = x [pq]</p>
+                        <p style="text-align:center">CQFD</p>
+                        
+                        
+<h2>Méthode utilisant le théorème d'Euler 
+                        venue par la suite</h2>
+
+                        
+                        <p style="text-align:center">Si n est un entier supérieur ou égal 
+                        à 2, phy(n) représente le nombre d'entiers compris entre 
+                        1 et n inclus, et premiers avec n.</p>
+                        <p style="text-align:center">Ainsi si n est premier, phy(n) &nbsp;= 
+                        n-1</p>
+                        <p style="text-align:center">Nous admettons que si PGCD(m, n) = 1 avec m et n des entiers naturels,
+                        alors phy(m*n) = phy(m)*phy(n)</p>
+                        <p style="text-align:center">Si n = pq avec p et q premiers distincts, alors 
+                        phy(n) = (p-1)(q-1)</p>
+                        
+                        <p style="text-align:center">Soit x, un entier naturel et n un 
+                        entier naturel supérieur ou égal à 2,</p>
+                        <p style="text-align:center">le théorème d'Euler affirme que x^phy(n) 
+                        = 1 [n]</p>
+                        
+                        <p style="text-align:center">Dans le cas du RSA, ed = 1 [phy(n)]  = k*phy(n) + 1 avec k un entier relatif</p>
+                        <p style="text-align:center">donc x^ed = x*(x^phy(n))^k [n] = x*(1^k) [n] &nbsp;= 
+                        x*1 [n] = x [n]</p>
+                        
+                        <p style="text-align:center">Après chiffrement, x devient x^e.</p>
+                        <p style="text-align:center">Après déchiffrement, x^e devient x^ed.</p>
+                        <p style="text-align:center">On retrouve bien x, puisque x^ed = 
+                        x [n]</p>
+                        
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <table border="0">
+                            <tr>
+                                <td style="text-align:center">                        
+</td>
+                                <td style="text-align:center">
+                                    <p><a href="../sommaire.html">Retour à l'index</a></p>
+</td>
+                                <td style="text-align:center">                        
+</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
       </div>
 
       <div class="pagination">

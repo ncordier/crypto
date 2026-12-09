@@ -30,35 +30,164 @@
     <section class="section">
       <div class="original-notice">
         <strong>Contenu original — TPE 2004 :</strong> ce chapitre a été rédigé en 2003–2004 par les auteurs
-        du TPE (Terminale S, lycée Charlemagne). Le texte est reproduit tel quel ; seule la mise en page
+        du TPE (Terminale S, lycée Charlemagne). Le texte est reproduit intégralement tel quel ; seule la mise en page
         a été modernisée. Voir aussi la <a href="../mise-a-jour-2026.html">mise à jour 2026 (générée par IA)</a>.
       </div>
 
       <div class="article">
 
-        <h1>Les systèmes à clé privée</h1>
-        <p>On peut comparer un algorithme à clé secrète à un coffre-fort : la clé est la combinaison. Ceux qui la possèdent peuvent ouvrir le coffre, déposer ou prendre un message et refermer. Dans la plupart des cas, la clé de chiffrement et la clé de déchiffrement sont identiques : on parle de <strong>clés symétriques</strong>.</p>
-        <p style="text-align:center;">
-          <img src="../images/Clespubliques/syssym.gif" alt="Système symétrique" style="max-width:400px;"><br>
-          <img src="../images/Clespubliques/cryptage_symetrique.gif" alt="Cryptage symétrique" style="max-width:500px;">
-        </p>
-        <p>Cette technique pose deux problèmes :</p>
-        <ul>
-          <li>Comment transmettre ces clés confidentiellement ?</li>
-          <li>Dans un réseau de N participants, il faut gérer N×(N−1)/2 clés (45 clés pour 10 participants).</li>
-        </ul>
+<table border="0">
+    <tr>
+        <td>
+            <table border="0">
+                
+                <tr>
+                    <td style="text-align:center">
+<h1>Les systèmes à clé privée&nbsp;:</h1>
 
-        <h2>Le masque jetable (one-time pad)</h2>
-        <p>Le seul algorithme connu comme étant <strong>indécryptable</strong> : c'est un chiffre de Vigenère dont la clé est aussi longue que le message, générée aléatoirement, utilisée une seule fois. Inventé par Gilbert Vernam (1917), perfectionné par Joseph Mauborgne (1918).</p>
-        <p>Pour l'utiliser en toute sécurité, il faut :</p>
-        <ul>
-          <li>Choisir une clé aussi longue que le texte à chiffrer</li>
-          <li>Utiliser une clé formée de caractères aléatoires</li>
-          <li>Protéger la clé</li>
-          <li>Ne jamais réutiliser une clé</li>
-        </ul>
-        <p>Le problème reste la <strong>distribution des clés</strong> — résolu par la cryptographie à clé publique.</p>
-    
+                        
+                        <p style="text-align:left">&nbsp;&nbsp;&nbsp;On peut comparer un algorithme à clé secrète 
+à un coffre fort. La clé est la combinaison du coffre. Ceux qui la possèdent 
+peuvent ouvrir le coffre, déposer ou prendre un message et refermer.</p>
+ 
+<p style="text-align:left">Dans la plupart des cas la clé de chiffrement 
+et la clé de déchiffrement sont identiques. On parle de clés symétriques.</p>
+                        <p style="text-align:left">L'émetteur et le destinataire doivent se mettre 
+d'accord sur une clé à utiliser.
+                        
+                        <p><img src="../images/Clespubliques/syssym.gif" alt="syssym" style="max-width:500px;"></p>
+                        <p><img src="../images/Clespubliques/cryptage_symetrique.gif" alt="cryptage_symetrique" style="max-width:632px;"></p>
+                        <p><span style="font-size:12pt;">&nbsp;</span></p>
+                        <p style="text-align:left">Cette technique pose 2 problèmes: 
+                        <p style="text-align:left">- comment transmettre ces clés 
+confidentiellement. </p>
+                        <p style="text-align:left">- dans un réseau 
+avec N participants souhaitant communiquer secrètement, il faut gérer 
+(N*(N-1))/2 clés. Par exemple, pour 10 participants il faut 45 clés.</p>
+ 
+                        <p><span style="font-size:12pt;">&nbsp;</span></p>
+                        <p><b>Le masque jetable 
+                        :</b></p>
+<p style="text-align:justify">&nbsp;&nbsp;&nbsp;Le masque jetable est le seul algorithme de cryptage connu 
+comme étant indécryptable. C'est en fait un chiffre de 
+Vigenère avec comme caractéristique que la clef de chiffrement a la même 
+longueur que le message clair. Le système du masque jetable fut inventé par 
+<b>Gilbert Vernam</b> en 1917, puis perfectionné par le major <b>Joseph O. 
+Mauborgne</b> en 1918, qui inventa le concept de clef aléatoire. 
+<p>
+<div style="text-align:center">
+<p>
+<table cellspacing="2" cellpadding="1" border="0">
+<tbody>
+<tr>
+<td>
+<table cellspacing="2" cellpadding="1" border="1">
+<tbody>
+<tr style="vertical-align:middle;background-color:#08ff7c">
+<td style="text-align:left">Clair</td>
+<td>M</td>
+<td>A</td>
+<td>S</td>
+<td>Q</td>
+<td>U</td>
+<td>E</td>
+<td>J</td>
+<td>E</td>
+<td>T</td>
+<td>A</td>
+<td>B</td>
+<td>L</td>
+<td>E</td></tr>
+<tr style="vertical-align:middle;background-color:#ffccff">
+<td style="text-align:left">Clef</td>
+<td>X</td>
+<td>C</td>
+<td>A</td>
+<td>A</td>
+<td>T</td>
+<td>E</td>
+<td>L</td>
+<td>P</td>
+<td>R</td>
+<td>V</td>
+<td>G</td>
+<td>Z</td>
+<td>C</td></tr>
+<tr style="vertical-align:middle;background-color:#ffcccc">
+<td style="text-align:left">Décalage</td>
+<td>23</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>19</td>
+<td>4</td>
+<td>11</td>
+<td>15</td>
+<td>17</td>
+<td>21</td>
+<td>6</td>
+<td>25</td>
+<td>2</td></tr>
+<tr style="vertical-align:middle;background-color:#ffff99">
+<td style="text-align:left">Chiffré</td>
+<td>J</td>
+<td>C</td>
+<td>S</td>
+<td>Q</td>
+<td>N</td>
+<td>I</td>
+<td>U</td>
+<td>T</td>
+<td>K</td>
+<td>V</td>
+<td>H</td>
+<td>K</td>
+<td>G</td></tr></tbody></table></td>
+</tr></tbody></table></div>
+<h3><span style="font-size:10pt;">&nbsp;</span></h3>
+                        <p style="text-align:left">Pour chiffrer un texte de manière sûre avec le 
+<a href="2.html">chiffre de 
+Vigenère</a>, vous devez: 
+                        <p style="text-align:left">- choisir une clef aussi longue que le texte à chiffrer,
+                        </p>
+                        <p style="text-align:left">- utiliser une clef formée d'une suite de caractères aléatoires,</p>
+                        <p style="text-align:left">- protéger votre clef,</p>
+                        <p style="text-align:left">- ne jamais réutiliser une clef,</p>
+                        <p style="text-align:left">- écrire des textes clairs ne contenant que les lettres (sans ponctuation et 
+sans espaces). </p>
+<p style="text-align:justify">&nbsp;&nbsp;&nbsp;Le problème de ce système est de communiquer les clefs de 
+chiffrage ou de trouver un algorithme de génération de clef commun aux deux 
+partenaires. C'est le problème de tous les systèmes à clés privées, aussi appelés&nbsp;symétriques.</p>
+                        <p style="text-align:left">Le système du masque jetable, avec les 
+                        précautions indiquées ci-dessus, est absolument inviolable 
+                        si l'on ne connaît pas la clef. </p>
+                        <p style="text-align:left">Il est 
+couramment utilisé de nos jours par les gouvernements. En effet, ceux-ci peuvent 
+communiquer les clefs à leurs ambassades de manière sûre via la valise 
+diplomatique.</p>
+                        
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <table border="0">
+                            <tr>
+                                <td style="text-align:center">                        
+</td>
+                                <td style="text-align:center">
+                                    <p><a href="../sommaire.html">Retour à l'index</a></p>
+</td>
+                                <td style="text-align:center">                        
+</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
       </div>
 
       <div class="pagination">

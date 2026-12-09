@@ -30,42 +30,138 @@
     <section class="section">
       <div class="original-notice">
         <strong>Contenu original — TPE 2004 :</strong> ce chapitre a été rédigé en 2003–2004 par les auteurs
-        du TPE (Terminale S, lycée Charlemagne). Le texte est reproduit tel quel ; seule la mise en page
+        du TPE (Terminale S, lycée Charlemagne). Le texte est reproduit intégralement tel quel ; seule la mise en page
         a été modernisée. Voir aussi la <a href="../mise-a-jour-2026.html">mise à jour 2026 (générée par IA)</a>.
       </div>
 
       <div class="article">
 
-        <h1>Ce que la cryptographie a apporté à nos sociétés</h1>
-        <p style="text-align:center;"><img src="../images/BDs/gaston.jpg" alt="Gaston Lagaffe" style="max-width:450px;"></p>
-        <p>Nos sociétés modernes ne cessent de s'informatiser. Pour répondre au besoin de sécurité — transactions bancaires, e-mails, données personnelles —, les experts utilisent les techniques cryptographiques.</p>
+<table border="0">
+    <tr>
+        <td>
+            <table border="0">
+                
+                <tr>
+                    <td style="text-align:center">
+<h1>Ce que la cryptographie 
+                        a apporté à nos sociétés&nbsp;:</h1>
 
-        <h2>PGP (Pretty Good Privacy)</h2>
-        <p style="text-align:center;"><img src="../images/PGP/pgp.gif" alt="PGP" style="max-width:180px;"></p>
-        <p>Créé par Philip Zimmermann :</p>
-        <p style="text-align:center;"><img src="../images/PGP/zimmermann.jpg" alt="Philip Zimmermann" style="max-width:150px;"></p>
-        <p style="text-align:center;"><img src="../images/PGP/exemple pgp.png" alt="Exemple de clé PGP" style="max-width:450px;"></p>
-        <p>PGP visait à démocratiser la cryptographie. Il combine :</p>
-        <ul>
-          <li>Un chiffrement symétrique rapide (IDEA à l'époque) pour le message, avec une clé de session aléatoire</li>
-          <li>Le chiffrement RSA de cette clé de session avec la clé publique du destinataire</li>
-        </ul>
-        <p>On parle de <strong>chiffrement hybride</strong> : rapide comme le symétrique, pratique comme l'asymétrique. Les algorithmes à clé publique sont environ 1000 fois plus lents que les algorithmes à clé secrète.</p>
+                        
+                        <p><img src="../images/BDs/gaston.jpg" alt="gaston" style="max-width:520px;">&nbsp;</p>
+                        
+                        <p style="text-align:left">&nbsp;&nbsp;&nbsp;Nos sociétés modernes ne 
+                        cessent de s'informatiser. </p>
+                        <p style="text-align:left">Pour répondre à un besoin de sécurité, en 
+                        ce qui concerne les 
+                        transactions bancaires par exemple, les experts informatiques 
+                        utilisent ces techniques cryptographiques.</p>
 
-        <h2>Tableau comparatif des longueurs de clés (2004)</h2>
-        <table>
-          <tr><th>Clé secrète (bits)</th><th>Clé publique équivalente (bits)</th></tr>
-          <tr><td>56</td><td>384</td></tr>
-          <tr><td>64</td><td>512</td></tr>
-          <tr><td>80</td><td>768</td></tr>
-          <tr><td>112</td><td>1792</td></tr>
-          <tr><td>128</td><td>2304</td></tr>
-        </table>
-        <p style="text-align:center;">
-          <img src="../images/PGP/pgp1.jpg" alt="PGP interface" style="max-width:500px;"><br>
-          <img src="../images/PGP/pgp.jpg" alt="Barre des tâches PGP" style="max-width:280px;">
-        </p>
-    
+                        
+                        <p><span style="font-size:12pt;"><img src="../images/PGP/pgp.gif" alt="pgp" style="max-width:212px;"></span></p>
+                        <p style="text-align:left">&nbsp;&nbsp;&nbsp;Citons PGP (&quot;Pretty Good Privacy&quot;), qui 
+                        vise à démocratiser la cryptographie, et qui est&nbsp;disponible gratuitement&nbsp;à cette 
+                        adresse : </p>
+                        <p><a href="http://www.pgp.com/products/freeware.html">http://www.pgp.com/products/freeware.html</a></p>
+                        <p>L'inventeur de PGP, Philip&nbsp;Zimmerman :</p>
+                        <p> <img src="../images/PGP/zimmermann.jpg" alt="zimmermann" style="max-width:175px;"></p>
+                        <p>Exemple de clé publique&nbsp;PGP :</p>
+                        <p><img src="../images/PGP/exemple%20pgp.png" alt="exemple pgp" style="max-width:519px;"></p>
+                        
+                        <p style="text-align:left">&nbsp;&nbsp;&nbsp;PGP permet à quiconque de se créer une paire de clés 
+                        publiques et de communiquer de manière totalement confidentielle 
+                        les informations qu'il considère dignes d'intérêt.&nbsp; </p>
+                        <p style="text-align:left">Le principe est de générer une clé symétrique aléatoirement 
+                        qui sert à crypter le message.</p>
+                        <p style="text-align:left">Cette clé symétrique est ensuite chiffrée avec la 
+                        clé publique du destinataire.</p>
+                        <p style="text-align:left">Le destinataire déchiffrera la clé symétrique aléatoire 
+                        avec sa clé privée, et décryptera le message avec cette 
+                        clé.</p>
+                        <p style="text-align:left">En effet, crypter avec un système à clé privée est 
+                        beaucoup plus rapide que crypter avec une clé publique.</p>
+                        
+
+<p style="text-align:left">Les algorithmes à clé secrète permettent des 
+chiffrements bien plus rapides. 
+                        <p style="text-align:left">On considère généralement que les algorithmes à 
+clé publique sont environ 1000 fois plus lents que les algorithmes à clé 
+secrète. </p>
+                        <p style="text-align:left">Ceci est dû au fait que, pour un même niveau de sécurité, les clés des 
+algorithmes à clé publique sont bien plus longues que pour les algorithmes à clé 
+secrète et, comme on peut s'en douter, la longueur des clés augmente la durée 
+des traitements. 
+                        </p>
+<p>Le tableau ci-dessous permet de s'en rendre 
+compte. 
+<table border="1" cols="2">
+<tbody>
+<tr>
+<td>Clé secrète</td>
+<td>Clé publique</td></tr>
+<tr>
+<td>
+<div style="text-align:right">56&nbsp;</div></td>
+<td>
+<div style="text-align:right">384&nbsp;</div></td></tr>
+<tr>
+<td>
+<div style="text-align:right">64&nbsp;</div></td>
+<td>
+<div style="text-align:right">512&nbsp;</div></td></tr>
+<tr>
+<td>
+<div style="text-align:right">80&nbsp;</div></td>
+<td>
+<div style="text-align:right">768&nbsp;</div></td></tr>
+<tr>
+<td>
+<div style="text-align:right">112&nbsp;</div></td>
+<td>
+<div style="text-align:right">1792&nbsp;</div></td></tr>
+<tr>
+<td>
+<div style="text-align:right">128&nbsp;</div></td>
+<td>
+<div style="text-align:right">2304&nbsp;</div></td></tr></tbody></table><i>Longueur de clés (exprimée en bits) pour un niveau équivalent 
+de sécurité.</i> </p>
+                        
+                        <p style="text-align:left">Une utilisation hybride des systèmes à clés publiques 
+                        et privées permet donc de bénéficier d'une technique 
+                        de chiffrement rapide des messages, ainsi que d'une 
+                        communication des clés sans crainte d'espionnage.</p>
+                        
+                        <p><img src="../images/PGP/pgp1.jpg" alt="pgp1" style="max-width:701px;"></p>
+                        <p style="text-align:left">Notons que tout ceci se fait de manière automatique 
+                        et conviviale dans PGP, à l'aide d'une barre des tâches 
+                        :</p>
+                        <p><img src="../images/PGP/pgp.jpg" alt="pgp" style="max-width:330px;"></p>
+                        <p style="text-align:left">Pour une sécurité maximale, il est fortement 
+                        recommandé de sauvegarder les clés RSA privées et publiques 
+                        générées par PGP sur des supports amovibles, hors d'atteinte&nbsp;d'éventuels 
+                        d'espions.</p>
+                        
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <table border="0">
+                            <tr>
+                                <td style="text-align:center">                        
+</td>
+                                <td style="text-align:center">
+                                    <p><a href="../sommaire.html">Retour à l'index</a></p>
+</td>
+                                <td style="text-align:center">                        
+</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
       </div>
 
       <div class="pagination">
