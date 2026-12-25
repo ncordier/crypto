@@ -5,7 +5,7 @@ Version modernisée du site TPE original de 2004, sans modifier les fichiers d'o
 ## Structure
 
 ```
-modern/
+.
 ├── index.html              # Page d'accueil
 ├── sommaire.html           # Sommaire (chapitres 2004 + ajouts 2026)
 ├── demos.html              # Démos interactives (César, Vigenère, Atbash, SHA-256, RSA)
@@ -21,7 +21,9 @@ modern/
 ├── plus/                   # Zips originaux prog.zip / perso.zip (copie unique)
 ├── assets/
 │   ├── css/style.css       # Style moderne, palette inspirée de l'original 2004
-│   └── js/demos.js         # Démos interactives (BigInt pour RSA), 100 % client-side
+│   └── js/
+│       ├── demos.js         # Démos interactives (BigInt pour RSA), 100 % client-side
+│       └── lightbox.js      # Affichage accessible des images agrandies
 ```
 
 ## Contenu original vs. IA
@@ -34,13 +36,13 @@ modern/
 
 ## Déploiement (GitHub Pages)
 
-Pousser le contenu de `modern/` à la racine du repo, puis Settings → Pages →
-Deploy from branch → `/ (root)`.
+Le site est à la racine du dépôt. Pour GitHub Pages, publiez la branche, puis
+Settings → Pages → Deploy from branch → `/ (root)`.
 
 ## Aperçu local
 
 ```bash
-cd modern
+# depuis la racine du dépôt
 python -m http.server 8000
 # ouvrir http://localhost:8000
 ```

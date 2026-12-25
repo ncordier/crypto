@@ -454,7 +454,8 @@ a.btn-outline:hover {
   color: var(--accent);
 }
 
-.demo-panel label {
+.demo-panel label,
+.demo-panel .demo-label {
   display: block;
   font-size: 0.875rem;
   color: var(--text-muted);
@@ -479,8 +480,13 @@ a.btn-outline:hover {
 
 .demo-panel textarea:focus,
 .demo-panel input:focus {
-  outline: none;
   border-color: var(--accent);
+}
+
+.demo-panel textarea:focus-visible,
+.demo-panel input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .demo-panel input[type="range"] {
@@ -524,7 +530,7 @@ a.btn-outline:hover {
   transition: all 0.2s;
 }
 
-.demo-btn:hover {
+.demo-btn:hover:not(:disabled) {
   background: var(--accent);
   color: #fff;
 }
@@ -534,10 +540,15 @@ a.btn-outline:hover {
   color: var(--text-muted);
 }
 
-.demo-btn.secondary:hover {
+.demo-btn.secondary:hover:not(:disabled) {
   border-color: var(--text-muted);
   background: var(--bg-card-alt);
   color: var(--text);
+}
+
+.demo-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .key-display {
@@ -656,4 +667,12 @@ a.btn-outline:hover {
 
 .lightbox-close:hover {
   background: rgba(255, 255, 255, 0.25);
+}
+
+.demo-btn:focus-visible,
+.lightbox-close:focus-visible,
+.article img:focus-visible,
+.hero img:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }

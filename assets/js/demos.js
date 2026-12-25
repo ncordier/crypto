@@ -22,21 +22,25 @@
 
   function initCaesar() {
     var input = $('caesar-input'), output = $('caesar-output'),
-        shiftVal = $('caesar-shift-val'), slider = $('caesar-shift');
+        shiftVal = $('caesar-shift-val'), slider = $('caesar-shift'),
+        encryptBtn = $('caesar-encrypt'), decryptBtn = $('caesar-decrypt');
     if (!input) return;
 
     function update() {
       var shift = parseInt(slider.value, 10);
       shiftVal.textContent = shift;
       output.textContent = caesar(input.value, shift, true);
+      decryptBtn.disabled = false;
     }
     slider.addEventListener('input', update);
     input.addEventListener('input', update);
+    encryptBtn.addEventListener('click', update);
     update();
 
-    $('caesar-decrypt').addEventListener('click', function () {
+    decryptBtn.addEventListener('click', function () {
       var shift = parseInt(slider.value, 10);
-      output.textContent = caesar(input.value, shift, false);
+      output.textContent = caesar(output.textContent, shift, false);
+      decryptBtn.disabled = true;
     });
   }
 
@@ -57,18 +61,22 @@
 
   function initVigenere() {
     var input = $('vigenere-input'), key = $('vigenere-key'),
-        output = $('vigenere-output');
+        output = $('vigenere-output'), encryptBtn = $('vigenere-encrypt'),
+        decryptBtn = $('vigenere-decrypt');
     if (!input) return;
 
     function update() {
       output.textContent = vigenere(input.value, key.value, true);
+      decryptBtn.disabled = false;
     }
     input.addEventListener('input', update);
     key.addEventListener('input', update);
+    encryptBtn.addEventListener('click', update);
     update();
 
-    $('vigenere-decrypt').addEventListener('click', function () {
-      output.textContent = vigenere(input.value, key.value, false);
+    decryptBtn.addEventListener('click', function () {
+      output.textContent = vigenere(output.textContent, key.value, false);
+      decryptBtn.disabled = true;
     });
   }
 
@@ -147,31 +155,25 @@
   function randomPrime(bits) {
     var min = (1n << BigInt(bits - 1)) + 1n;
     var max = (1n << BigInt(bits)) - 1n;
+    var range = max - min + 1n;
+    var byteLength = Math.ceil(bits / 8);
+    var excessBits = byteLength * 8 - bits;
+    var bytes = new Uint8Array(byteLength);
     while (true) {
-      var c = min + BigInt(Math.floor(Math.random() * Number(max - min)));
+      crypto.getRandomValues(bytes);
+      if (excessBits > 0) bytes[0] &= 0xff >> excessBits;
+      var random = 0n;
+      for (var i = 0; i < bytes.length; i++) {
+        random = (random << 8n) + BigInt(bytes[i]);
+      }
+      if (random >= range) continue;
+      var c = min + random;
       if (c % 2n === 0n) c += 1n;
       if (isPrime(c)) return c;
     }
   }
 
-  function textToBigInt(text) {
-    var result = 0n;
-    for (var i = 0; i < text.length; i++) {
-      result = result * 256n + BigInt(text.charCodeAt(i));
-    }
-    return result;
-  }
-
-  function bigIntToText(num) {
-    var chars = [];
-    while (num > 0n) {
-      chars.unshift(Number(num % 256n));
-      num /= 256n;
-    }
-    return chars.map(function (c) { return String.fromCharCode(c); }).join('');
-  }
-
-  var rsaState = { p: null, q: null, n: null, e: null, d: null, phi: null };
+  var rsaState = { p: null, q: null, n: null, e: null, d: null, phi: null, ciphertext: null };
 
   function initRSA() {
     var genBtn = $('rsa-generate'), encBtn = $('rsa-encrypt'),
@@ -180,12 +182,21 @@
         privBox = $('rsa-privkey');
     if (!genBtn) return;
 
+    function clearCiphertext() {
+      rsaState.ciphertext = null;
+      output.textContent = '';
+      decBtn.disabled = true;
+    }
+
     function displayKeys() {
       pubBox.innerHTML = '<div class="key-label">Clé publique (e, n)</div>e = ' +
         rsaState.e.toString() + '<br>n = ' + rsaState.n.toString();
       privBox.innerHTML = '<div class="key-label">Clé privée (d, n)</div>d = ' +
         rsaState.d.toString() + '<br>n = ' + rsaState.n.toString();
     }
+
+    decBtn.disabled = true;
+    input.addEventListener('input', clearCiphertext);
 
     genBtn.addEventListener('click', function () {
       genBtn.disabled = true;
@@ -199,33 +210,39 @@
         if (egcd(e, phi)[0] !== 1n) e = 3n;
         while (egcd(e, phi)[0] !== 1n) e += 2n;
         var d = modInv(e, phi);
-        rsaState = { p: p, q: q, n: n, e: e, d: d, phi: phi };
+        rsaState = { p: p, q: q, n: n, e: e, d: d, phi: phi, ciphertext: null };
         displayKeys();
+        clearCiphertext();
         genBtn.disabled = false;
         genBtn.textContent = 'Générer de nouvelles clés';
-        output.textContent = '';
       }, 50);
     });
 
     encBtn.addEventListener('click', function () {
       if (!rsaState.n) { output.textContent = 'Générez d\'abord des clés.'; return; }
-      var m = textToBigInt(input.value);
-      if (m >= rsaState.n) {
-        output.textContent = 'Message trop long pour ce petit module n. Utilisez un message court (max ~' +
-          Math.floor(rsaState.n.toString().length / 3) + ' caractères).';
+      var bytes = new TextEncoder().encode(input.value);
+      if (bytes.length === 0) {
+        clearCiphertext();
+        output.textContent = 'Entrez un message.';
         return;
       }
-      var c = modPow(m, rsaState.e, rsaState.n);
-      output.textContent = 'Chiffré (c) = ' + c.toString();
-      output.dataset.c = c.toString();
+      rsaState.ciphertext = Array.from(bytes, function (byte) {
+        return modPow(BigInt(byte), rsaState.e, rsaState.n);
+      });
+      output.textContent = 'Chiffré (c) = [' + rsaState.ciphertext.join(', ') + ']';
+      decBtn.disabled = false;
     });
 
     decBtn.addEventListener('click', function () {
       if (!rsaState.n) { output.textContent = 'Générez d\'abord des clés.'; return; }
-      var c = output.dataset.c ? BigInt(output.dataset.c) : null;
-      if (c === null) { output.textContent = 'Chiffrez d\'abord un message.'; return; }
-      var m = modPow(c, rsaState.d, rsaState.n);
-      output.textContent = 'Déchiffré (m) = "' + bigIntToText(m) + '"';
+      var ciphertext = rsaState.ciphertext;
+      if (!ciphertext) { output.textContent = 'Chiffrez d\'abord un message.'; return; }
+      var bytes = ciphertext.map(function (c) {
+        return Number(modPow(c, rsaState.d, rsaState.n));
+      });
+      rsaState.ciphertext = null;
+      output.textContent = 'Déchiffré (m) = "' + new TextDecoder().decode(new Uint8Array(bytes)) + '"';
+      decBtn.disabled = true;
     });
   }
 
