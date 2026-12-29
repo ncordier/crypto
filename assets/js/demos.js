@@ -248,12 +248,27 @@
 
   /* ---------- Init all ---------- */
 
-  document.addEventListener('DOMContentLoaded', function () {
-    initCaesar();
-    initVigenere();
-    initAtbash();
-    initHash();
-    initRSA();
-  });
+  if (typeof document !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', function () {
+      initCaesar();
+      initVigenere();
+      initAtbash();
+      initHash();
+      initRSA();
+    });
+  }
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+      caesar: caesar,
+      vigenere: vigenere,
+      atbash: atbash,
+      sha256: sha256,
+      modPow: modPow,
+      egcd: egcd,
+      modInv: modInv,
+      isPrime: isPrime
+    };
+  }
 
 })();

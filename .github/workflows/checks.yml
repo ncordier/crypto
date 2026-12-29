@@ -1,0 +1,23 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Liens et ressources locales
+        run: python3 tools/check_links.py
+      - name: Tests des démos crypto
+        run: node --test
+      - name: Validation HTML
+        run: npx --yes html-validate@9.7.2 "*.html" "chapitres/*.html" "documents/*.html"
