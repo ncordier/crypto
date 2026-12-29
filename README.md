@@ -46,3 +46,15 @@ Settings → Pages → Deploy from branch → `/ (root)`.
 python -m http.server 8000
 # ouvrir http://localhost:8000
 ```
+
+## Vérifications
+
+```bash
+python3 tools/check_links.py          # liens et ressources locales (toutes les pages)
+node --test                           # tests des démos crypto (César, Vigenère, Atbash, SHA-256, RSA)
+npx --yes html-validate@9.7.2 "*.html" "chapitres/*.html" "documents/*.html"
+```
+
+Ces trois vérifications tournent en CI (GitHub Actions) à chaque push et pull request.
+La validation HTML exclut `archive/` (site original 2004 intact) et désactive les règles
+de style qui entreraient en conflit avec le contenu d'origine préservé.
